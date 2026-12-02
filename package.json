@@ -1,0 +1,23 @@
+{
+  "name": "ecopiura-plataforma",
+  "version": "1.0.0",
+  "description": "ECOPIURA - Plataforma Inteligente para la Gestión de Residuos Sólidos y Áreas Degradadas en Piura",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "server": "node server/index.js",
+    "test": "node server/test_suite.js",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  },
+  "dependencies": {
+    "chart.js": "^4.5.1",
+    "dotenv": "^18.0.10",
+    "leaflet": "^1.9.4",
+    "resend": "^6.40.0"
+  }
+}

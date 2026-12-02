@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECOPIURA - Plataforma Geoespacial y Gestión de Residuos Sólidos | Piura</title>
+  
+  <!-- Favicon Oficial ECOPIURA -->
+  <link rel="icon" type="image/png" href="/assets/logo-CPiAt8Ya.png">
+  
+  <!-- Fuentes Modernas Apple / Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Estilos del Sistema de Diseño ECOPIURA -->
+  <script type="module" crossorigin src="/assets/index-Bj3I1Ch5.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-gQD1z-Cy.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       PORTAL DE ACCESO MINIMALISTA (LOGIN / REGISTRO CIUDADANO / OTP 2FA)
+       ======================================================================== -->
+  <div id="app-auth-gate" class="auth-gate-container">
+    <div class="auth-gate-card auth-gate-minimal">
+      <div class="auth-gate-brand">
+        <img src="/assets/logo-CPiAt8Ya.png" alt="Logo ECOPIURA" class="auth-gate-logo">
+        <h1 class="auth-gate-title">ECO<span>PIURA</span></h1>
+      </div>
+
+      <!-- Selector de flujo: Iniciar Sesión vs Registro Ciudadano (solo visible para Ciudadano) -->
+      <div class="auth-mode-tabs" id="auth-mode-tabs" style="display: none;">
+        <button type="button" class="auth-mode-tab active" data-auth-mode="login">Iniciar Sesión</button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="register">Registro Ciudadano</button>
+      </div>
+
+      <!-- FLUJO 1: INICIO DE SESIÓN MINIMALISTA -->
+      <div id="gate-view-login">
+        <div class="auth-role-segmented" aria-label="Acceso rápido por rol">
+          <button type="button" class="auth-role-pill" data-gate-role="ciudadano">Ciudadano</button>
+          <button type="button" class="auth-role-pill" data-gate-role="fiscalizador">Fiscalizador</button>
+          <button type="button" class="auth-role-pill active" data-gate-role="admin">Admin</button>
+        </div>
+
+        <form id="form-gate-login" class="auth-gate-form">
+          <div class="filter-item">
+            <label class="filter-label" for="gate-input-email">Correo electrónico</label>
+            <input type="email" id="gate-input-email" class="custom-select" placeholder="Correo de administrador" required>
+          </div>
+
+          <div class="filter-item">
+            <label class="filter-label" for="gate-input-pass">Contraseña</label>
+            <div class="password-input-wrap">
+              <input type="password" id="gate-input-pass" class="custom-select" placeholder="••••••••" required>
+              <button type="button" id="btn-toggle-gate-pass" class="password-toggle-btn" title="Mostrar u ocultar contraseña" aria-label="Mostrar contraseña">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="gate-login-alert" class="gate-login-alert" style="display: none;"></div>
+
+          <button type="submit" id="btn-gate-submit" class="btn-reportar-top auth-gate-submit-btn">
+            <span>Ingresar</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </form>
+
+        <div class="auth-minimal-switch" id="gate-login-register-switch" style="display: none;">
+          <span>¿Eres ciudadano y no tienes cuenta?</span>
+          <button type="button" id="btn-go-register-ciudadano" class="auth-link-btn">Regístrate aquí</button>
+        </div>
+      </div>
+
+      <!-- FLUJO 2: REGISTRO RÁPIDO DE CIUDADANO -->
+      <div id="gate-view-register" style="display: none;">
+        <form id="form-gate-register" class="auth-gate-form">
+          <div class="filter-item">
+            <label class="filter-label" for="reg-input-nombre">Nombre completo</label>
+            <input type="text" id="reg-input-nombre" class="custom-select" minlength="3" maxlength="100" placeholder="Ej. María Fernanda López" required>
+          </div>
+
+          <div class="filter-item">
+            <label class="filter-label" for="reg-input-email">Correo electrónico</label>
+            <input type="email" id="reg-input-email" class="custom-select" placeholder="tu.correo@ejemplo.com" required>
+          </div>
+
+          <div class="filter-item">
+            <label class="filter-label" for="reg-input-pass">Contraseña</label>
+            <input type="password" id="reg-input-pass" class="custom-select" placeholder="Mínimo 8 caracteres, mayúscula, número y símbolo" required>
+            <div class="password-policy-indicators" id="reg-pass-policy">
+              <span class="policy-chip" data-policy="length">&ge; 8 caracteres</span>
+              <span class="policy-chip" data-policy="upper">Mayúscula</span>
+              <span class="policy-chip" data-policy="number">Número</span>
+              <span class="policy-chip" data-policy="symbol">Símbolo</span>
+            </div>
+          </div>
+
+          <div id="gate-register-alert" class="gate-login-alert" style="display: none;"></div>
+
+          <button type="submit" id="btn-gate-register-submit" class="btn-reportar-top auth-gate-submit-btn">
+            <span>Crear cuenta de Ciudadano</span>
+          </button>
+        </form>
+
+        <div class="auth-minimal-switch">
+          <span>¿Ya tienes una cuenta?</span>
+          <button type="button" id="btn-back-to-login" class="auth-link-btn">Iniciar sesión</button>
+        </div>
+      </div>
+
+      <!-- FLUJO 3: VERIFICACIÓN OTP 2FA (OBLIGATORIA PARA ADMIN) -->
+      <div id="gate-view-otp" style="display: none;">
+        <div class="otp-header-box">
+          <div class="otp-icon-circle">
+            <span data-icon="mail"></span>
+          </div>
+          <h2 class="otp-title">Verificación en 2 pasos</h2>
+          <p class="otp-subtitle" id="gate-otp-subtitle">Ingresa el código de 6 dígitos enviado al correo electrónico.</p>
+          <span class="otp-timer-pill" id="gate-otp-timer">Expira en 05:00</span>
+        </div>
+
+        <form id="form-gate-otp" class="auth-gate-form">
+          <div class="otp-digits-row" id="gate-otp-digits" role="group" aria-label="Código OTP de 6 dígitos">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" autocomplete="one-time-code" aria-label="Dígito 1">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Dígito 2">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Dígito 3">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Dígito 4">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Dígito 5">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Dígito 6">
+          </div>
+
+          <div id="gate-otp-alert" class="gate-login-alert" style="display: none;"></div>
+
+          <button type="submit" id="btn-gate-otp-submit" class="btn-reportar-top auth-gate-submit-btn">
+            <span>Verificar código e ingresar</span>
+          </button>
+        </form>
+
+        <div class="otp-footer-actions">
+          <button type="button" id="btn-gate-otp-back" class="auth-link-btn">&larr; Volver</button>
+          <button type="button" id="btn-gate-otp-resend" class="auth-link-btn">Reenviar código</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       APLICACIÓN PRINCIPAL (BLOQUEADA HASTA AUTENTICAR)
+       ======================================================================== -->
+  <div id="app-main-layout" style="display: none;">
+
+  <!-- ========================================================================
+       BARRA DE NAVEGACIÓN SUPERIOR (APPLE MINIMALIST HEADER)
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="brand-container" id="brand-home-link" title="ECOPIURA - Inicio">
+      <div class="brand-logo-frame">
+        <img src="/assets/logo-CPiAt8Ya.png" alt="Logo ECOPIURA" class="brand-logo-img">
+      </div>
+      <span class="brand-title"><span class="brand-eco">ECO</span><span class="brand-piura">PIURA</span></span>
+    </div>
+
+    <!-- Pestañas de Navegación (Controladas por RBAC) -->
+    <nav class="nav-tabs-wrapper">
+      <button class="nav-tab-btn active" data-target="tab-explorer" id="nav-tab-explorer">
+        <span data-icon="map"></span>
+        <span>Explorar Mapa</span>
+      </button>
+      <button class="nav-tab-btn" data-target="tab-dashboard" id="nav-tab-dashboard">
+        <span data-icon="dashboard"></span>
+        <span>Estadísticas</span>
+      </button>
+      <button class="nav-tab-btn" data-target="tab-reports" id="nav-tab-reports">
+        <span data-icon="citizenReport"></span>
+        <span>Reportar Basura</span>
+      </button>
+      <button class="nav-tab-btn" data-target="tab-data" id="nav-tab-data">
+        <span data-icon="database"></span>
+        <span>Datos</span>
+      </button>
+      <button class="nav-tab-btn" data-target="tab-fiscalizadores" id="nav-tab-fiscalizadores" style="display: none;">
+        <span data-icon="fiscalizadores"></span>
+        <span>Fiscalizadores</span>
+      </button>
+    </nav>
+
+    <!-- Buscador Superior y Acción Rápida -->
+    <div class="header-actions">
+      <div class="header-search">
+        <span data-icon="search"></span>
+        <input type="text" id="header-search-input" placeholder="Buscar botadero...">
+      </div>
+
+      <button class="btn-reportar-top" id="btn-abrir-modal-reporte" title="Registrar nuevo punto de basura o quema">
+        <span data-icon="plus"></span>
+        <span>Reportar</span>
+      </button>
+
+      <!-- Campana de Notificaciones Dinámica por Rol -->
+      <div class="notif-wrapper" id="notif-wrapper">
+        <button type="button" class="btn-notif-bell" id="btn-toggle-notifications" title="Centro de Notificaciones">
+          <span data-icon="bell"></span>
+          <span class="notif-badge" id="notif-unread-badge" style="display: none;">0</span>
+        </button>
+        <div class="notif-dropdown" id="notif-dropdown" style="display: none;">
+          <div class="notif-dropdown-header">
+            <div>
+              <strong style="font-size: 0.88rem; color: var(--text-primary);">Notificaciones</strong>
+              <span id="notif-role-scope" class="notif-scope-pill"></span>
+            </div>
+            <button type="button" class="notif-mark-all-btn" id="btn-notif-mark-all">Marcar leídas</button>
+          </div>
+          <div class="notif-dropdown-list" id="notif-dropdown-list"></div>
+        </div>
+      </div>
+
+      <button class="btn-auth-top" id="btn-abrir-modal-auth" title="Iniciar Sesión y Roles de Seguridad">
+        <span data-icon="shield"></span>
+        <span id="header-user-label">Acceso / Roles</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       VISTA 1: EXPLORADOR GEOESPACIAL (2 COLUMNAS: LISTA MEJORADA + MAPA GRANDE)
+       ======================================================================== -->
+  <main id="tab-explorer" class="view-section active">
+    <div class="explorer-layout">
+      
+      <!-- Columna Izquierda: Áreas Identificadas + Botón Filtros Avanzados -->
+      <section class="explorer-list-panel">
+        
+        <div class="list-top-header">
+          <div class="list-top-row">
+            <div class="list-title-group">
+              <h2>
+                <span id="search-results-counter">20 áreas identificadas</span>
+              </h2>
+            </div>
+            
+            <!-- Botón Filtros Avanzados (Punto 3 del usuario) -->
+            <button class="btn-filtros-avanzados" id="btn-abrir-filtros">
+              <span data-icon="filter"></span>
+              <span>Filtros Avanzados</span>
+              <span id="badge-filtros-activos-count" class="filters-active-dot" style="display: none;"></span>
+            </button>
+          </div>
+
+          <!-- Filtros Rápidos de Categoría (Píldoras 1 Clic con Nombres Claros) -->
+          <div class="quick-category-pills">
+            <button class="quick-pill-btn active" data-category="TODOS">Todos (20)</button>
+            <button class="quick-pill-btn" data-category="CRITICO"><span data-icon="flame"></span> Quemas Activas</button>
+            <button class="quick-pill-btn" data-category="Recuperación" title="Botaderos que deben cerrarse y clausurarse">Para Clausura</button>
+            <button class="quick-pill-btn" data-category="Reconversión" title="Botaderos con potencial de celda transitoria">Para Mejorar</button>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; color: var(--text-tertiary); padding-top: 4px;">
+            <span>Ordenar por:</span>
+            <select class="sort-select" id="sort-cards-select" style="font-size: 0.76rem; border: none; background: transparent; font-weight: 600; color: var(--text-primary); cursor: pointer;">
+              <option value="prioridad">Mayor Nivel de Riesgo</option>
+              <option value="extension">Más Grande (Hectáreas)</option>
+              <option value="toneladas">Más Basura Diaria (t/d)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Contenedor con scroll para tarjetas (sin imágenes) -->
+        <div class="cards-scroll-container" id="cards-scroll-container">
+          <!-- Renderizado dinámico vía JavaScript -->
+        </div>
+
+      </section>
+
+      <!-- Columna Derecha: Mapa a Pantalla Completa -->
+      <section class="explorer-map-container">
+        
+        <!-- Conmutador de Capas y Herramientas del Mapa (Vistas arriba, Herramientas abajo) -->
+        <div class="map-controls-group">
+          <!-- Fila 1: Vistas Base (Normal y Satélite) -->
+          <div class="map-view-switcher">
+            <button class="map-layer-btn active" id="btn-capa-normal">
+              <span data-icon="normalView"></span>
+              <span>Vista Normal</span>
+            </button>
+            <button class="map-layer-btn" id="btn-capa-satelite">
+              <span data-icon="satelliteView"></span>
+              <span>Vista Satélite</span>
+            </button>
+          </div>
+
+          <!-- Fila 2: Radios Sanitarios/Reubicación y Trazar Rutas -->
+          <div class="map-tools-switcher">
+            <button class="map-layer-btn" id="btn-capa-afectacion-reubicacion" title="Ver radios sanitarios de impacto (500m/1km) y zonas aptas para reubicación según MINAM">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Radios y Reubicación</span>
+            </button>
+            <button class="map-layer-btn" id="btn-activar-modo-ruta" title="Planificar cómo llegar a un botadero desde cualquier punto">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+              <span>Trazar Rutas</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Contenedor del Mapa Leaflet -->
+        <div id="mapa-contenedor"></div>
+
+        <!-- Tarjeta Flotante Preview -->
+        <div class="map-floating-preview" id="map-floating-preview"></div>
+
+        <!-- Panel Flotante de Simulación de Ruta en Explorador -->
+        <div class="explorer-route-panel" id="explorer-route-panel" style="display: none;">
+          <div class="erp-header">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="erp-icon-car">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 2.8C2.1 10.7 2 11 2 11.4V16c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+              </span>
+              <div>
+                <h4 class="erp-title">Cómo llegar al botadero</h4>
+                <p class="erp-subtitle" id="erp-destination-name">Selecciona un destino</p>
+              </div>
+            </div>
+            <button class="erp-close-btn" id="btn-cerrar-ruta-explorador" title="Cerrar y limpiar ruta">&times;</button>
+          </div>
+
+          <div class="erp-body">
+            <!-- Selector de Origen con Vectores SVG -->
+            <div class="erp-field-group">
+              <label class="erp-label">
+                <span>Punto de Partida (Origen):</span>
+              </label>
+              <div class="erp-origin-chips" id="erp-origin-chips" role="radiogroup" aria-label="Seleccionar punto de partida">
+                <button type="button" class="erp-origin-chip active" data-value="ORIGIN-UTP" title="UTP Sede Piura">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 21h18"/>
+                    <path d="M5 21V7l8-4v18"/>
+                    <path d="M19 21V11l-6-3"/>
+                    <path d="M9 9v.01"/>
+                    <path d="M9 12v.01"/>
+                    <path d="M9 15v.01"/>
+                    <path d="M9 18v.01"/>
+                  </svg>
+                  <span>Sede UTP</span>
+                </button>
+                <button type="button" class="erp-origin-chip" data-value="CUSTOM-MAP" title="Elegir punto en el mapa">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="22" y1="12" x2="18" y2="12"/>
+                    <line x1="6" y1="12" x2="2" y2="12"/>
+                    <line x1="12" y1="6" x2="12" y2="2"/>
+                    <line x1="12" y1="22" x2="12" y2="18"/>
+                  </svg>
+                  <span>Elegir punto</span>
+                </button>
+                <button type="button" class="erp-origin-chip" data-value="GPS-USER" title="Mi ubicación actual (GPS)">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                  </svg>
+                  <span>Mi GPS</span>
+                </button>
+              </div>
+              <select id="erp-select-origen" style="display: none;">
+                <option value="ORIGIN-UTP" selected>UTP Sede Piura</option>
+                <option value="CUSTOM-MAP">Elegir punto en el mapa</option>
+                <option value="GPS-USER">Mi ubicación actual (GPS)</option>
+              </select>
+            </div>
+
+            <!-- Indicación interactiva cuando elige punto en el mapa -->
+            <div id="erp-custom-point-tip" style="display: none; background: #ECFDF5; border: 1px dashed #059669; border-radius: var(--radius-sm); padding: 8px 10px; font-size: 0.74rem; color: #047857; margin-bottom: 8px;">
+              <strong>Haz clic en cualquier punto del mapa</strong> o arrastra el marcador verde para mover tu punto de partida.
+            </div>
+
+            <!-- Selector de Botadero Destino -->
+            <div class="erp-field-group">
+              <label class="erp-label">Botadero de Destino:</label>
+              <select id="erp-select-destino" class="custom-select erp-select"></select>
+            </div>
+
+            <!-- Ficha de Resultados de Recorrido -->
+            <div class="erp-results-card" id="erp-results-box" style="display: none;">
+              <div class="erp-metrics-grid" style="grid-template-columns: 1fr;">
+                <div class="erp-metric-item" style="padding: 12px 14px;">
+                  <span class="erp-metric-val" id="erp-distancia-val" style="font-size: 1.45rem; font-weight: 900; color: #065F46;">-- km</span>
+                  <span class="erp-metric-lbl" style="font-size: 0.75rem; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.04em;">Total Distancia por Carretera</span>
+                </div>
+              </div>
+
+              <!-- Acciones de Navegación -->
+              <div class="erp-actions-row">
+                <a href="#" target="_blank" class="btn-gmaps-link" id="erp-btn-gmaps">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                  <span>Abrir en Google Maps</span>
+                </a>
+                <button class="btn-erp-clear" id="erp-btn-limpiar">
+                  <span>Limpiar</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Estado de carga de ruta -->
+            <div id="erp-loading-state" style="display: none; text-align: center; padding: 14px; font-size: 0.8rem; color: var(--text-secondary);">
+              <span class="spinner-small"></span> Calculando trayecto vial por carretera...
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       MODAL / MENÚ DE FILTROS AVANZADOS (PUNTO 3 DEL USUARIO)
+       ======================================================================== -->
+  <div class="drawer-overlay" id="drawer-filtros-avanzados">
+    <div class="drawer-content-box">
+      
+      <div class="drawer-header">
+        <h3 class="drawer-title">Filtros Avanzados de Áreas</h3>
+        <button class="modal-close-btn" id="btn-cerrar-filtros">
+          <span data-icon="close"></span>
+        </button>
+      </div>
+
+      <!-- Selector de Distrito -->
+      <div class="filter-item">
+        <label class="filter-label" for="drawer-distrito-select">
+          <span>Distrito de Piura</span>
+          <small style="color: var(--text-tertiary);">65 distritos</small>
+        </label>
+        <select id="drawer-distrito-select" class="custom-select">
+          <option value="TODOS">Todos los distritos de Piura</option>
+        </select>
+      </div>
+
+      <!-- Slider Extensión Máxima -->
+      <div class="filter-item">
+        <div class="filter-label">
+          <span>Extensión Máxima de Terreno</span>
+          <strong id="drawer-ha-val" style="color: var(--primary);">25 ha</strong>
+        </div>
+        <input type="range" id="drawer-slider-ha" class="range-slider" min="1" max="25" value="25">
+      </div>
+
+      <!-- Slider Disposición Diaria -->
+      <div class="filter-item">
+        <div class="filter-label">
+          <span>Disposición Diaria Máxima</span>
+          <strong id="drawer-ton-val" style="color: var(--primary);">150 t/d</strong>
+        </div>
+        <input type="range" id="drawer-slider-ton" class="range-slider" min="5" max="150" value="150">
+      </div>
+
+      <!-- Nivel de Prioridad -->
+      <div class="filter-item">
+        <label class="filter-label">Nivel de Riesgo</label>
+        <div class="priority-pills-row">
+          <button class="priority-pill-btn drawer-priority-pill active" data-priority="TODOS">Todos</button>
+          <button class="priority-pill-btn drawer-priority-pill is-high" data-priority="ALTO">Alto</button>
+          <button class="priority-pill-btn drawer-priority-pill is-medium" data-priority="MEDIO">Medio</button>
+          <button class="priority-pill-btn drawer-priority-pill is-low" data-priority="BAJO">Bajo</button>
+        </div>
+      </div>
+
+      <!-- Condiciones Críticas -->
+      <div class="filter-item">
+        <label class="filter-label">Factores Críticos de Riesgo</label>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <label class="checkbox-row">
+            <input type="checkbox" id="drawer-chk-quema">
+            <span class="custom-checkbox"></span>
+            <span>Presencia de Quema Activa de Basura</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="drawer-chk-crianza">
+            <span class="custom-checkbox"></span>
+            <span>Crianza Informal de Cerdos / Vectores</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Botones de Acción -->
+      <div class="filter-actions">
+        <button class="btn-reset-filter" id="btn-reset-filtros-drawer">Restablecer</button>
+        <button class="btn-apply-filter" id="btn-aplicar-filtros-drawer">Aplicar Filtros</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       VISTA 2: DASHBOARD ANALÍTICO (CHART.JS)
+       ======================================================================== -->
+  <!-- ========================================================================
+       VISTA 2: DASHBOARD ANALÍTICO (CHART.JS & MAPA RESUMEN)
+       ======================================================================== -->
+  <section id="tab-dashboard" class="view-section">
+    <div class="dashboard-container">
+      
+      <!-- Barra superior: Saludo y Filtros rápidos según imagen de referencia -->
+      <div class="dashboard-top-bar">
+        <div>
+          <h1 class="dash-greeting-title">Hola, Usuario</h1>
+          <p class="dash-greeting-subtitle">Aquí tienes un resumen del estado ambiental de la región Piura.</p>
+        </div>
+        <div class="dash-top-filters">
+          <!-- Botón 1: Distrito con icono de chincheta/ubicación geográfica -->
+          <div class="dash-filter-card">
+            <span class="dash-filter-card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </span>
+            <div class="dash-filter-card-content">
+              <span class="dash-filter-card-label">Distrito</span>
+              <select id="dash-filtro-distrito" class="dash-filter-card-select">
+                <option value="TODOS" selected>Todos</option>
+                <option value="Piura">Piura</option>
+                <option value="Castilla">Castilla</option>
+                <option value="Veintiséis de Octubre">Veintiséis de Octubre</option>
+                <option value="Catacaos">Catacaos</option>
+                <option value="Tambogrande">Tambogrande</option>
+                <option value="La Unión">La Unión</option>
+                <option value="Las Lomas">Las Lomas</option>
+                <option value="Sullana">Sullana</option>
+                <option value="Bellavista">Bellavista</option>
+                <option value="Marcavelica">Marcavelica</option>
+                <option value="Paita">Paita</option>
+                <option value="Colán">Colán</option>
+                <option value="Talara">Talara</option>
+                <option value="El Alto">El Alto</option>
+                <option value="La Brea (Negritos)">La Brea</option>
+                <option value="Los Órganos">Los Órganos</option>
+                <option value="Máncora">Máncora</option>
+                <option value="Sechura">Sechura</option>
+                <option value="Chulucanas">Chulucanas</option>
+                <option value="Huancabamba">Huancabamba</option>
+                <option value="Ayabaca">Ayabaca</option>
+              </select>
+            </div>
+            <span class="dash-filter-card-chevron">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </div>
+
+          <!-- Botón 2: Nivel de Riesgo -->
+          <div class="dash-filter-card">
+            <span class="dash-filter-card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+              </svg>
+            </span>
+            <div class="dash-filter-card-content">
+              <span class="dash-filter-card-label">Nivel de Riesgo</span>
+              <select id="dash-filtro-prioridad" class="dash-filter-card-select">
+                <option value="TODOS" selected>Todas</option>
+                <option value="ALTO">Prioridad Alta</option>
+                <option value="MEDIO">Prioridad Media</option>
+                <option value="BAJO">Prioridad Baja</option>
+              </select>
+            </div>
+            <span class="dash-filter-card-chevron">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </div>
+
+          <!-- Botón 3: Categoría OEFA con icono de hoja ambiental -->
+          <div class="dash-filter-card">
+            <span class="dash-filter-card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+              </svg>
+            </span>
+            <div class="dash-filter-card-content">
+              <span class="dash-filter-card-label">Categoría OEFA</span>
+              <select id="dash-filtro-categoria" class="dash-filter-card-select">
+                <option value="TODOS" selected>Todas</option>
+                <option value="Recuperación">Recuperación</option>
+                <option value="Reconversión">Reconversión</option>
+              </select>
+            </div>
+            <span class="dash-filter-card-chevron">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fila Superior: 4 Tarjetas KPIs con Sparklines -->
+      <div class="dashboard-kpis-grid">
+        <!-- KPI 1 -->
+        <div class="dash-kpi-card">
+          <div class="dash-kpi-top-row">
+            <div class="dash-kpi-icon-pill" style="background: #DCFCE7; color: #16A34A;">
+              <span data-icon="leaf"></span>
+            </div>
+            <span class="dash-kpi-label">Áreas degradadas registradas</span>
+            <a class="dash-kpi-link" data-dash-nav="tab-explorer">Detalle &rarr;</a>
+          </div>
+          <div class="dash-kpi-val" id="dash-kpi-areas">20</div>
+          <div class="dash-kpi-bottom-row">
+            <span class="dash-kpi-trend trend-up" id="dash-trend-areas">&uarr; Inventario oficial OEFA</span>
+            <svg class="dash-kpi-sparkline" viewBox="0 0 100 30" fill="none">
+              <path d="M0 24 Q 25 22, 45 16 T 75 12 T 100 4" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <circle cx="100" cy="4" r="3" fill="#10B981" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="dash-kpi-card">
+          <div class="dash-kpi-top-row">
+            <div class="dash-kpi-icon-pill" style="background: #FEE2E2; color: #DC2626;">
+              <span data-icon="alertTriangle"></span>
+            </div>
+            <span class="dash-kpi-label">Áreas con prioridad alta</span>
+            <a class="dash-kpi-link" data-dash-nav="tab-explorer">Detalle &rarr;</a>
+          </div>
+          <div class="dash-kpi-val" id="dash-kpi-prioridad">8</div>
+          <div class="dash-kpi-bottom-row">
+            <span class="dash-kpi-trend trend-down" id="dash-trend-prioridad">Alto impacto territorial</span>
+            <svg class="dash-kpi-sparkline" viewBox="0 0 100 30" fill="none">
+              <path d="M0 6 Q 25 10, 50 18 T 75 22 T 100 26" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <circle cx="100" cy="26" r="3" fill="#EF4444" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- KPI 3 -->
+        <div class="dash-kpi-card">
+          <div class="dash-kpi-top-row">
+            <div class="dash-kpi-icon-pill" style="background: #DBEAFE; color: #2563EB;">
+              <span data-icon="recycle"></span>
+            </div>
+            <span class="dash-kpi-label">Residuos sólidos (ton/año)</span>
+            <a class="dash-kpi-link" data-dash-nav="tab-data">Detalle &rarr;</a>
+          </div>
+          <div class="dash-kpi-val" id="dash-kpi-toneladas">469,300</div>
+          <div class="dash-kpi-bottom-row">
+            <span class="dash-kpi-trend trend-blue" id="dash-trend-toneladas">Estimación SIGERSOL</span>
+            <svg class="dash-kpi-sparkline" viewBox="0 0 100 30" fill="none">
+              <path d="M0 26 Q 30 20, 55 14 T 80 12 T 100 5" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <circle cx="100" cy="5" r="3" fill="#3B82F6" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- KPI 4 -->
+        <div class="dash-kpi-card">
+          <div class="dash-kpi-top-row">
+            <div class="dash-kpi-icon-pill" style="background: #D1FAE5; color: #059669;">
+              <span data-icon="sprout"></span>
+            </div>
+            <span class="dash-kpi-label">Áreas en recuperación</span>
+            <a class="dash-kpi-link" data-dash-nav="tab-explorer">Detalle &rarr;</a>
+          </div>
+          <div class="dash-kpi-val" id="dash-kpi-recuperadas">15</div>
+          <div class="dash-kpi-bottom-row">
+            <span class="dash-kpi-trend trend-up" id="dash-trend-recuperadas">Planes de clausura</span>
+            <svg class="dash-kpi-sparkline" viewBox="0 0 100 30" fill="none">
+              <path d="M0 28 Q 20 24, 45 18 T 75 10 T 100 4" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <circle cx="100" cy="4" r="3" fill="#10B981" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grilla Central: Mapa Miniatura + Gráficos + Alertas & Fuentes -->
+      <div class="dashboard-middle-grid">
+        
+        <!-- Columna 1: Mapa Satelital de Áreas Degradadas - Piura -->
+        <div class="dash-map-card">
+          <div class="dash-map-header">
+            <h3 class="dash-card-title">
+              <span data-icon="map"></span>
+              <span>Mapa de Áreas Degradadas - Piura</span>
+            </h3>
+            <button class="dash-btn-fullscreen" id="btn-dash-ver-completo" title="Abrir en el visor interactivo completo">
+              <span data-icon="maximize"></span>
+              <span>Ver en pantalla completa</span>
+            </button>
+          </div>
+
+          <div class="dash-map-viewport">
+            <div id="mapa-dashboard-resumen"></div>
+
+            <!-- Capas flotantes con checkboxes -->
+            <div class="dash-map-layers-floating">
+              <div class="dash-map-layers-title">Capas y Satélite</div>
+              <label class="dash-layer-chk">
+                <input type="checkbox" id="chk-dash-areas" checked>
+                <span>Áreas degradadas</span>
+              </label>
+              <label class="dash-layer-chk">
+                <input type="checkbox" id="chk-dash-satelite" checked>
+                <span>Imágenes satelitales</span>
+              </label>
+            </div>
+
+            <!-- Leyenda inferior con halos -->
+            <div class="dash-map-legend-bar">
+              <span style="font-weight: 800; color: var(--text-tertiary); font-size: 0.68rem; text-transform: uppercase;">Prioridad:</span>
+              <div class="dash-legend-item">
+                <span class="dash-legend-dot" style="background: #EF4444; box-shadow: 0 0 6px rgba(239, 68, 68, 0.7);"></span>
+                <span>Alta</span>
+              </div>
+              <div class="dash-legend-item">
+                <span class="dash-legend-dot" style="background: #F59E0B; box-shadow: 0 0 6px rgba(245, 158, 11, 0.7);"></span>
+                <span>Media</span>
+              </div>
+              <div class="dash-legend-item">
+                <span class="dash-legend-dot" style="background: #10B981; box-shadow: 0 0 6px rgba(16, 185, 129, 0.7);"></span>
+                <span>Baja</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna 2: Distribución por Nivel de Riesgo (Donut) y Superficie por Distrito (Barras) -->
+        <div class="dash-middle-col">
+          <!-- Donut Card -->
+          <div class="dash-donut-card">
+            <h3 class="dash-card-title">Distribución por Nivel de Riesgo</h3>
+            <div class="dash-donut-layout">
+              <div class="dash-donut-chart-box">
+                <canvas id="chart-tipo-afectacion"></canvas>
+                <div class="dash-donut-center-text">
+                  <div class="donut-center-num" id="donut-center-num">20</div>
+                  <div class="donut-center-lbl">Áreas</div>
+                </div>
+              </div>
+              <div class="dash-donut-legend-list" id="dash-donut-legend-list">
+                <!-- Se inyecta dinámicamente desde js/charts.js con los datos reales -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Top 5 Distritos (Barras Horizontales con Hectáreas) -->
+          <div class="dash-bars-card">
+            <h3 class="dash-card-title">Superficie afectada por distrito (Top 5)</h3>
+            <div class="dash-bars-canvas-box">
+              <canvas id="chart-areas-distrito-top5"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna 3: Últimas alertas y Fuentes de información -->
+        <div class="dash-right-col">
+          <!-- Tarjeta Últimas Alertas -->
+          <div class="dash-alerts-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <h3 class="dash-card-title">Últimas alertas e incidencias</h3>
+              <a class="dash-kpi-link" data-dash-nav="tab-reports">Ver todas &rarr;</a>
+            </div>
+            <div class="alerts-list" id="dash-alerts-list">
+              <!-- Renderizado dinámicamente desde state.incidencias -->
+            </div>
+          </div>
+
+          <!-- Fuentes de Información -->
+          <div class="dash-sources-card">
+            <h3 class="dash-card-title">Fuentes de información oficiales</h3>
+            <div class="sources-list">
+              <div class="source-item">
+                <div class="source-left">
+                  <div class="source-emblem">
+                    <img src="/assets/logo-CPiAt8Ya.png" alt="MINAM" style="width: 18px; height: 18px; object-fit: contain;">
+                  </div>
+                  <div>
+                    <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">MINAM / SIGERSOL</div>
+                    <div style="font-size: 0.68rem; color: var(--text-tertiary);">469,300 t/año reportadas en Piura</div>
+                  </div>
+                </div>
+                <span class="source-badge-connected">Conectado</span>
+              </div>
+              <div class="source-item">
+                <div class="source-left">
+                  <div class="source-emblem">
+                    <img src="/assets/logo-CPiAt8Ya.png" alt="OEFA" style="width: 18px; height: 18px; object-fit: contain;">
+                  </div>
+                  <div>
+                    <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">OEFA</div>
+                    <div style="font-size: 0.68rem; color: var(--text-tertiary);">Inventario de Áreas Degradadas</div>
+                  </div>
+                </div>
+                <span class="source-badge-connected">Conectado</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Fila Inferior: Evolución de Áreas Degradadas + Banner ECOPIURA -->
+      <div class="dashboard-bottom-grid">
+        <div class="dash-evolution-card">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 class="dash-card-title">Evolución de áreas degradadas</h3>
+            <span style="font-size: 0.72rem; color: var(--text-tertiary); font-weight: 600;">2020 &ndash; 2026 (hectáreas acumuladas)</span>
+          </div>
+          <div class="dash-evolution-canvas-box">
+            <canvas id="chart-evolucion-degradadas"></canvas>
+          </div>
+        </div>
+
+        <div class="dash-promo-banner">
+          <div class="promo-brand-tag">
+            <img src="/assets/logo-CPiAt8Ya.png" alt="Logo" style="width: 22px; height: 22px; object-fit: contain; filter: brightness(0) invert(1);">
+            <span>ECOPIURA</span>
+          </div>
+          <div>
+            <div class="promo-title-text">Inteligencia territorial para la gestión de residuos</div>
+            <p style="font-size: 0.78rem; opacity: 0.85; line-height: 1.4; margin-bottom: 18px;">
+              Integración de datos abiertos OEFA/MINAM, evaluación de impacto ambiental y cálculo de rutas en la región Piura.
+            </p>
+            <button class="btn-promo-action" id="btn-promo-ver-mapa">
+              <span>Ver visor geoespacial</span>
+              <span data-icon="chevronRight"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       VISTA 3: REGISTRO COLABORATIVO DE PUNTOS CRÍTICOS (CIENCIA CIUDADANA)
+       ======================================================================== -->
+  <section id="tab-reports" class="view-section">
+    <div class="reports-container">
+      
+      <div class="view-page-header">
+        <div>
+          <h1 class="view-page-title">Registro Colaborativo de Puntos Críticos y Hallazgos de Campo (Ciencia Ciudadana)</h1>
+          <p class="view-page-subtitle">Monitoreo territorial participativo para georreferenciar nuevos botaderos, quemas activas y acumulación de residuos que sustenten investigaciones académicas y denuncias ambientales ante el SINADA-OEFA.</p>
+        </div>
+      </div>
+
+      <div class="reports-grid-layout">
+        
+        <div class="report-form-card">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 2px;">
+            <img src="/assets/logo-CPiAt8Ya.png" alt="ECOPIURA" style="height: 38px; width: auto; object-fit: contain;">
+            <h3 class="chart-card-title" style="margin: 0;">Registrar Hallazgo en Campo</h3>
+          </div>
+          <form id="form-reporte-ciudadano" style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="filter-item">
+              <label class="filter-label">Título del Hallazgo / Punto Crítico</label>
+              <input type="text" id="rep-input-titulo" class="custom-select" maxlength="100" placeholder="Ej. Quema clandestina cerca al canal Biaggio Arbulú" required>
+            </div>
+
+            <div class="filter-item">
+              <label class="filter-label">Distrito de Ubicación</label>
+              <select id="rep-input-distrito" class="custom-select">
+                <option value="Piura">Piura</option>
+                <option value="Castilla">Castilla</option>
+                <option value="Veintiséis de Octubre">Veintiséis de Octubre</option>
+                <option value="Catacaos">Catacaos</option>
+                <option value="Tambogrande">Tambogrande</option>
+                <option value="Sullana">Sullana</option>
+                <option value="Paita">Paita</option>
+                <option value="Talara">Talara</option>
+              </select>
+            </div>
+
+            <div class="filter-item">
+              <label class="filter-label">Ubicación Georreferenciada (Haz clic o arrastra el pin)</label>
+              <div class="map-picker-preview" id="mapa-picker-reporte"></div>
+              <small style="color: var(--text-tertiary); font-size: 0.72rem;">Coordenadas: <span id="display-coords-reporte">-5.1945, -80.6328</span></small>
+            </div>
+
+            <div class="filter-item">
+              <label class="filter-label">Observaciones Técnicas / Tipo de Residuos</label>
+              <textarea id="rep-input-desc" class="custom-select" rows="3" maxlength="500" placeholder="Describe los tipos de residuos y si genera humo u olores o cercanía a viviendas/aguas..." required></textarea>
+            </div>
+
+            <div class="filter-item">
+              <label class="filter-label">Nivel de Evidencia / Uso Propuesto</label>
+              <select id="rep-input-nivel" class="custom-select">
+                <option value="Reporte Comunitario">Reporte Comunitario</option>
+                <option value="Verificado en Campo">Verificado en Campo (Inspección Presencial)</option>
+                <option value="Insumo para Denuncia SINADA">Insumo para Denuncia SINADA (OEFA)</option>
+              </select>
+            </div>
+
+            <div class="filter-item">
+              <label class="checkbox-row">
+                <input type="checkbox" id="rep-input-quema">
+                <span class="custom-checkbox"></span>
+                <span>¿Hay quema activa de basura?</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn-reportar-top" style="width: 100%; justify-content: center; padding: 12px;">
+              <span data-icon="plus"></span>
+              <span>+ Registrar Evidencia Georreferenciada</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="reports-table-card" id="reports-table-card">
+          <h3 class="chart-card-title" id="reports-table-title">Evidencias Georreferenciadas Registradas</h3>
+          <div class="table-responsive">
+            <table class="ahp-ranking-table">
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Fecha</th>
+                  <th>Distrito</th>
+                  <th>Descripción / Coordenadas</th>
+                  <th>Quema</th>
+                  <th>Nivel de Evidencia / Uso</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="incidencias-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       VISTA 6: DATOS ABIERTOS & DESCARGAS (CONEXIÓN Y REGISTRO)
+       ======================================================================== -->
+  <section id="tab-data" class="view-section">
+    <div class="data-registry-container">
+      
+      <div class="view-page-header">
+        <div>
+          <h1 class="view-page-title">Datos Oficiales y Descarga de Información</h1>
+          <p class="view-page-subtitle">Información oficial cruzada de OEFA y MINAM-SIGERSOL para Piura, lista para descargar en CSV o incorporar nuevos puntos.</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn-reportar-top" id="btn-toggle-ingesta-modulo" style="padding: 8px 14px; font-size: 0.8rem;">
+            <span data-icon="plus"></span>
+            <span>+ Agregar Nuevo Botadero</span>
+          </button>
+          <button class="btn-secondary-action" id="btn-exportar-csv">
+            <span data-icon="download"></span>
+            <span>Descargar CSV Completo (<span id="btn-csv-count">20</span> Botaderos)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- MÓDULO RÁPIDO PARA AGREGAR NUEVO BOTADERO (FÁCIL Y ENTENDIBLE) -->
+      <div class="ahp-box" id="modulo-ingesta-rapida" style="border: 2px dashed #059669; background: #F0FDF4; padding: 22px; margin-bottom: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="ahp-tag-pill" style="background: #D1FAE5; color: #047857; font-weight: 700;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>Registro de Nuevos Puntos</span>
+              </span>
+              <span style="font-size: 0.78rem; font-weight: 700; color: #047857;">Validación Automática en Vivo</span>
+            </div>
+            <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--text-primary); margin: 6px 0 2px 0;">
+              Agregar Nuevo Botadero a la Plataforma
+            </h3>
+            <p style="font-size: 0.82rem; color: var(--text-secondary); margin: 0; max-width: 780px;">
+              ¿Identificaste un botadero no registrado en tu trabajo de campo? Escribe sus datos aquí. El sistema comprobará que esté dentro de Piura, que no esté duplicado y calculará su nivel de riesgo automáticamente para añadirlo al mapa y al CSV.
+            </p>
+          </div>
+
+          <div style="text-align: right;">
+            <span style="font-size: 0.75rem; color: var(--text-tertiary); display: block;">Base Activa</span>
+            <span id="badge-contador-total-areas" style="font-size: 1.25rem; font-weight: 900; color: #047857;">91 Botaderos</span>
+          </div>
+        </div>
+
+        <form id="form-ingesta-rapida" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; background: #FFFFFF; padding: 18px; border-radius: var(--radius-md); border: 1px solid var(--border-light);">
+
+          <div class="filter-item">
+            <label class="filter-label">Nombre del Botadero / Vertedero</label>
+            <input type="text" id="ing-nombre" class="custom-select" minlength="3" maxlength="80" placeholder="Ej. Botadero Quebrada El Cenizo" required>
+          </div>
+
+          <div class="filter-item">
+            <label class="filter-label">Distrito de Piura</label>
+            <select id="ing-distrito" class="custom-select">
+              <option value="Piura">Piura (UBIGEO 200101)</option>
+              <option value="Castilla">Castilla (UBIGEO 200104)</option>
+              <option value="Veintiséis de Octubre">Veintiséis de Octubre (UBIGEO 200115)</option>
+              <option value="Catacaos">Catacaos (UBIGEO 200105)</option>
+              <option value="Tambogrande">Tambogrande (UBIGEO 200114)</option>
+              <option value="La Unión">La Unión (UBIGEO 200110)</option>
+              <option value="Las Lomas">Las Lomas (UBIGEO 200111)</option>
+              <option value="Sullana">Sullana (UBIGEO 200601)</option>
+              <option value="Bellavista">Bellavista (UBIGEO 200602)</option>
+              <option value="Marcavelica">Marcavelica (UBIGEO 200605)</option>
+              <option value="Paita">Paita (UBIGEO 200501)</option>
+              <option value="Colán">Colán (UBIGEO 200505)</option>
+              <option value="Pariñas (Talara)">Pariñas - Talara (UBIGEO 200701)</option>
+              <option value="El Alto">El Alto (UBIGEO 200702)</option>
+              <option value="La Brea (Negritos)">La Brea (UBIGEO 200703)</option>
+              <option value="Los Órganos">Los Órganos (UBIGEO 200705)</option>
+              <option value="Máncora">Máncora (UBIGEO 200706)</option>
+              <option value="Sechura">Sechura (UBIGEO 200801)</option>
+              <option value="Chulucanas">Chulucanas (UBIGEO 200401)</option>
+            </select>
+          </div>
+
+          <div class="filter-item">
+            <label class="filter-label">Coordenadas (Latitud, Longitud)</label>
+            <div style="display: flex; gap: 6px;">
+              <input type="number" step="any" id="ing-lat" class="custom-select" placeholder="-5.1850" required style="width: 50%;">
+              <input type="number" step="any" id="ing-lng" class="custom-select" placeholder="-80.6200" required style="width: 50%;">
+            </div>
+            <small style="color: var(--text-tertiary); font-size: 0.68rem;">Rango Piura: Lat [-6.2 a -4.0], Lng [-81.5 a -79.0]</small>
+          </div>
+
+          <div class="filter-item">
+            <label class="filter-label">Extensión (ha) y Disposición (t/d)</label>
+            <div style="display: flex; gap: 6px;">
+              <input type="number" step="any" id="ing-extension" class="custom-select" min="0.1" max="1000" placeholder="Hectáreas (ej. 8.5)" required style="width: 50%;">
+              <input type="number" step="any" id="ing-toneladas" class="custom-select" min="0.1" max="2000" placeholder="Ton/día (ej. 45)" required style="width: 50%;">
+            </div>
+          </div>
+
+          <div class="filter-item">
+            <label class="filter-label">Distancia a Río / Canal (km)</label>
+            <input type="number" step="any" id="ing-distancia-rio" class="custom-select" min="0" max="100" placeholder="Ej. 1.2 km" required>
+          </div>
+
+          <div class="filter-item">
+            <label class="filter-label">Categoría OEFA</label>
+            <select id="ing-categoria" class="custom-select">
+              <option value="Reconversión">Área para Reconversión (Celda Transitoria)</option>
+              <option value="Recuperación">Área para Clausura y Recuperación</option>
+            </select>
+          </div>
+
+          <div class="filter-item" style="display: flex; flex-direction: column; justify-content: center; gap: 8px;">
+            <label class="checkbox-row" style="margin: 0;">
+              <input type="checkbox" id="ing-quema" checked>
+              <span class="custom-checkbox"></span>
+              <span style="font-size: 0.82rem; font-weight: 600;">¿Presenta quema activa de basura?</span>
+            </label>
+            <label class="checkbox-row" style="margin: 0;">
+              <input type="checkbox" id="ing-cerdos">
+              <span class="custom-checkbox"></span>
+              <span style="font-size: 0.82rem; font-weight: 600;">¿Crianza clandestina de porcinos?</span>
+            </label>
+          </div>
+
+          <div class="filter-item" style="grid-column: 1 / -1;">
+            <div id="ing-audit-feedback" style="display: none; padding: 12px; border-radius: var(--radius-sm); font-size: 0.82rem; margin-bottom: 4px;"></div>
+            
+            <div class="ingesta-actions-row" style="display: flex; gap: 10px; justify-content: flex-end; align-items: center; margin-top: 6px; flex-wrap: wrap;">
+              <button type="button" id="btn-autollenar-ejemplo-oefa" class="btn-secondary-action" style="font-size: 0.78rem;">
+                Llenar Ejemplo de Prueba
+              </button>
+              <button type="button" id="btn-auditar-ingesta" class="btn-secondary-action" style="font-weight: 700; color: #047857; font-size: 0.8rem;">
+                Comprobar y Validar Datos
+              </button>
+              <button type="submit" id="btn-guardar-ingesta" class="btn-reportar-top" style="padding: 9px 18px;">
+                <span data-icon="plus"></span>
+                <span>Guardar y Agregar al Mapa</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Explicación Técnica y Transparencia sobre Conexión OEFA / MINAM -->
+      <div class="ahp-box" style="margin-bottom: 22px; background: #F8FAFC; border: 1px solid var(--border-medium); padding: 18px; border-radius: var(--radius-lg);">
+        <div style="display: flex; align-items: flex-start; gap: 14px;">
+          <span style="color: #2563EB; flex-shrink: 0; margin-top: 2px;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </span>
+          <div style="font-size: 0.82rem; line-height: 1.5; color: var(--text-secondary);">
+            <strong style="color: var(--text-primary); font-size: 0.92rem; display: block; margin-bottom: 4px;">
+              ¿Por qué los datos no se consultan "en vivo" directamente de la web del OEFA o MINAM?
+            </strong>
+            <p style="margin: 0 0 6px 0;">
+              En el Perú, portales oficiales como <em>Datos Abiertos (OEFA)</em> y <em>SINIA / SIGERSOL (MINAM)</em> <strong>no ofrecen una API web pública en tiempo real</strong>; las entidades del Estado publican su información en hojas de cálculo estáticas (Excel / CSV) cada 6 a 12 meses. Asimismo, los servidores del Estado bloquean peticiones directas desde páginas externas mediante políticas de seguridad CORS.
+            </p>
+            <p style="margin: 0;">
+              <strong>El valor de ECOPIURA:</strong> Centraliza y procesa los registros del inventario nacional, filtrando con precisión las áreas degradadas de la región Piura, depurando inconsistencias georreferenciales y habilitando el cálculo automatizado de criticidad territorial y optimización de rutas.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="datasets-grid">
+        <div class="dataset-card">
+          <div>
+            <span class="list-count-badge">DS-OEFA-01</span>
+            <h3 style="font-size: 1.1rem; font-weight: 700; margin-top: 8px;">Inventario Nacional de Áreas Degradadas</h3>
+            <p style="font-size: 0.82rem; color: var(--text-tertiary); margin-top: 4px;">Organismo de Evaluación y Fiscalización Ambiental (OEFA)</p>
+            <div style="margin-top: 14px; font-size: 0.82rem; display: flex; flex-direction: column; gap: 6px;">
+              <div><strong>Fecha de Corte:</strong> 15 de Agosto de 2025</div>
+              <div><strong>Cobertura:</strong> Departamento de Piura (UBIGEO 20)</div>
+              <div><strong>Duplicados:</strong> Depuración algorítmica por coordenadas para áreas compartidas entre municipios.</div>
+              <div><strong>Licencia:</strong> Datos Abiertos Perú (Atribución 4.0 Internacional)</div>
+            </div>
+          </div>
+          <a href="https://www.datosabiertos.gob.pe" target="_blank" class="btn-secondary-action" style="justify-content: center; text-decoration: none;">
+            <span>Ver Portal Oficial de Datos Abiertos</span>
+          </a>
+        </div>
+
+        <div class="dataset-card">
+          <div>
+            <span class="list-count-badge">DS-MINAM-02</span>
+            <h3 style="font-size: 1.1rem; font-weight: 700; margin-top: 8px;">Generación Municipal de Residuos - SIGERSOL</h3>
+            <p style="font-size: 0.82rem; color: var(--text-tertiary); margin-top: 4px;">Ministerio del Ambiente (MINAM)</p>
+            <div style="margin-top: 14px; font-size: 0.82rem; display: flex; flex-direction: column; gap: 6px;">
+              <div><strong>Fecha de Corte:</strong> 31 de Diciembre de 2024</div>
+              <div><strong>Cobertura:</strong> 65 distritos de Piura</div>
+              <div><strong>Calidad UBIGEO:</strong> 94.8% de concordancia con cartografía INEI/IGN (&ge;90%).</div>
+              <div><strong>Licencia:</strong> Datos Abiertos Perú (Atribución 4.0 Internacional)</div>
+            </div>
+          </div>
+          <a href="https://sinia.minam.gob.pe" target="_blank" class="btn-secondary-action" style="justify-content: center; text-decoration: none;">
+            <span>Ver Portal SINIA del MINAM</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="ahp-box data-project-card" style="margin-top: 8px; display: flex; flex-direction: row; align-items: center; gap: 24px;">
+        <img src="/assets/logo-CPiAt8Ya.png" alt="ECOPIURA Logo" style="height: 100px; width: auto; object-fit: contain; flex-shrink: 0;">
+        <div>
+          <h3 class="chart-card-title">Ficha Técnica del Proyecto Académico UTP</h3>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin-top: 6px;">
+            <strong>ECOPIURA</strong> ha sido desarrollado en el marco del curso Integrador I (Piura - 2026), por los autores: 
+            <em>Carrasco Pacheco Max Andrey, Coronado Camizan Diana Carolina, Mogollon Ballona Kevin Alejandro, Mogollon Macalupu Jhonatan Martin y Ramirez Ravenna Maria Luisa</em>.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       VISTA 7: GESTIÓN DE FISCALIZADORES (EXCLUSIVA PARA ADMIN)
+       ======================================================================== -->
+  <section id="tab-fiscalizadores" class="view-section">
+    <div class="fiscalizadores-container">
+
+      <div class="view-page-header">
+        <div>
+          <h1 class="view-page-title">Gestión de Fiscalizadores Ambientales</h1>
+          <p class="view-page-subtitle">Administra cuentas institucionales OEFA/MINAM, asigna jurisdicciones en Piura, supervisa su actividad y controla el acceso activo o suspendido.</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn-reportar-top" id="btn-abrir-modal-fiscalizador" style="padding: 9px 16px; font-size: 0.84rem;">
+            <span data-icon="plus"></span>
+            <span>+ Registrar Fiscalizador</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Indicadores Rápidos de Fiscalizadores -->
+      <div class="fiscalizadores-kpis-row">
+        <div class="fiscal-kpi-card">
+          <span class="fiscal-kpi-label">Total Registrados</span>
+          <strong class="fiscal-kpi-value" id="fiscal-kpi-total">1</strong>
+        </div>
+        <div class="fiscal-kpi-card">
+          <span class="fiscal-kpi-label">Cuentas Activas</span>
+          <strong class="fiscal-kpi-value" style="color: #059669;" id="fiscal-kpi-activos">1</strong>
+        </div>
+        <div class="fiscal-kpi-card">
+          <span class="fiscal-kpi-label">Cuentas Suspendidas</span>
+          <strong class="fiscal-kpi-value" style="color: #DC2626;" id="fiscal-kpi-suspendidos">0</strong>
+        </div>
+      </div>
+
+      <!-- Tabla / Listado de Fiscalizadores -->
+      <div class="reports-table-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+          <h3 class="chart-card-title" style="margin: 0;">Listado de Fiscalizadores Institucionales</h3>
+          <span style="font-size: 0.74rem; color: var(--text-tertiary);">Control exclusivo de Administrador &middot; Cifrado PBKDF2</span>
+        </div>
+        <div class="table-responsive">
+          <table class="ahp-ranking-table">
+            <thead>
+              <tr>
+                <th>Nombre y Correo</th>
+                <th>Zona Asignada</th>
+                <th>Actividad</th>
+                <th>Estado</th>
+                <th>Control de Acceso</th>
+              </tr>
+            </thead>
+            <tbody id="fiscalizadores-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  </div> <!-- Fin de #app-main-layout (protegido por Login Gate) -->
+
+  <!-- MODAL 1: FICHA TÉCNICA DETALLADA (CON BOTÓN DE IMPRESIÓN OFICIAL) -->
+  <div class="drawer-overlay" id="modal-detalle-area">
+    <div class="drawer-content-box" style="max-width: 780px; width: 94%; padding: 28px; border-radius: 16px;">
+      <div id="modal-detalle-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: AUTENTICACIÓN, GESTIÓN DE ROLES Y SEGURIDAD -->
+  <div class="drawer-overlay" id="modal-auth">
+    <div class="drawer-content-box" style="max-width: 520px; width: 94%; padding: 26px; border-radius: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--border-light); padding-bottom: 12px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="background: #EFF6FF; color: #2563EB; width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--text-primary); margin: 0;">Control de Acceso y Roles</h3>
+            <span style="font-size: 0.74rem; color: var(--text-tertiary);">Servidor Seguro ECOPIURA &middot; CSP Estricta</span>
+          </div>
+        </div>
+        <button type="button" id="btn-cerrar-modal-auth" class="modal-close-btn" style="background: #F1F5F9; border: 1px solid #CBD5E1; color: #475569; width: 32px; height: 32px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center;">&times;</button>
+      </div>
+
+      <!-- Contenedor dinámico del cuerpo de autenticación -->
+      <div id="modal-auth-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: REGISTRAR NUEVO FISCALIZADOR (EXCLUSIVO ADMIN) -->
+  <div class="drawer-overlay" id="modal-registrar-fiscalizador">
+    <div class="drawer-content-box" style="max-width: 520px; width: 94%; padding: 26px; border-radius: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--border-light); padding-bottom: 12px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="background: #EFF6FF; color: #2563EB; width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+            <span data-icon="fiscalizadores"></span>
+          </div>
+          <div>
+            <h3 style="font-size: 1.12rem; font-weight: 800; color: var(--text-primary); margin: 0;">Registrar Nuevo Fiscalizador</h3>
+            <span style="font-size: 0.74rem; color: var(--text-tertiary);">Cuenta Institucional OEFA / MINAM &middot; Piura</span>
+          </div>
+        </div>
+        <button type="button" id="btn-cerrar-modal-fiscalizador" class="modal-close-btn" style="background: #F1F5F9; border: 1px solid #CBD5E1; color: #475569; width: 32px; height: 32px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center;">&times;</button>
+      </div>
+
+      <!-- Paso 1: Datos del Fiscalizador -->
+      <div id="fisc-step-form">
+        <form id="form-registrar-fiscalizador" style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="filter-item">
+            <label class="filter-label" for="fisc-input-especialidad">Especialidad / Carrera</label>
+            <select id="fisc-input-especialidad" class="custom-select" required>
+              <option value="">Selecciona especialidad (Lic. o Ing.)</option>
+              <option value="Lic.">Lic. (Licenciatura)</option>
+              <option value="Ing.">Ing. (Ingeniería)</option>
+            </select>
+          </div>
+
+          <div class="filter-item">
+            <label class="filter-label" for="fisc-input-nombre">Nombre Completo</label>
+            <input type="text" id="fisc-input-nombre" class="custom-select" minlength="3" maxlength="100" placeholder="Ej. Marco Antonio Quispe" required>
+          </div>
+
+          <div class="filter-item">
+            <label class="filter-label" for="fisc-input-email">Correo Institucional</label>
+            <input type="email" id="fisc-input-email" class="custom-select" placeholder="nombre.apellido@ecopiura.gob.pe" required>
+          </div>
+
+          <div class="filter-item">
+            <label class="filter-label" for="fisc-input-zona">Provincia / Distrito Asignado en Piura</label>
+            <select id="fisc-input-zona" class="custom-select" required></select>
+          </div>
+
+          <div class="filter-item">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label class="filter-label" for="fisc-input-pass">Contraseña de Seguridad</label>
+              <span style="font-size: 0.70rem; color: #64748B;">Mín. 8 caracteres</span>
+            </div>
+            <input type="password" id="fisc-input-pass" class="custom-select" placeholder="Mínimo 8 caracteres, mayúscula, número y símbolo" required>
+            <div class="password-policy-indicators" id="fisc-pass-policy">
+              <span class="policy-chip" data-policy="length">&ge; 8 caracteres</span>
+              <span class="policy-chip" data-policy="upper">Mayúscula</span>
+              <span class="policy-chip" data-policy="number">Número</span>
+              <span class="policy-chip" data-policy="symbol">Símbolo</span>
+            </div>
+          </div>
+
+          <div id="fisc-form-error" class="gate-login-alert" style="display: none;"></div>
+
+          <div class="modal-actions-row" style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; flex-wrap: wrap;">
+            <button type="button" id="btn-cancelar-fiscalizador" class="btn-secondary-action" style="padding: 9px 16px; font-size: 0.84rem;">Cancelar</button>
+            <button type="submit" id="btn-fisc-submit" class="btn-reportar-top" style="padding: 9px 18px; font-size: 0.84rem;">
+              <span data-icon="mail"></span>
+              <span>Enviar OTP y Registrar</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Paso 2: Validación de Código OTP enviado al correo -->
+      <div id="fisc-step-otp" style="display: none;">
+        <div class="otp-header-box" style="margin-top: 4px;">
+          <div class="otp-icon-circle">
+            <span data-icon="mail"></span>
+          </div>
+          <h4 class="otp-title" style="font-size: 1.05rem;">Verificación de Correo Institucional</h4>
+          <p class="otp-subtitle" id="fisc-otp-subtitle">Ingresa el código de 6 dígitos enviado al correo del fiscalizador.</p>
+          <span class="otp-timer-pill" id="fisc-otp-timer">Expira en 05:00</span>
+        </div>
+
+        <form id="form-fisc-otp" style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="otp-digits-row" id="fisc-otp-digits" role="group" aria-label="Código OTP de 6 dígitos">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Dígito 1">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Dígito 2">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Dígito 3">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Dígito 4">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Dígito 5">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Dígito 6">
+          </div>
+
+          <div id="fisc-otp-error" class="gate-login-alert" style="display: none;"></div>
+
+          <div class="otp-modal-footer" style="display: flex; gap: 10px; justify-content: space-between; align-items: center; margin-top: 4px; flex-wrap: wrap;">
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" id="btn-fisc-otp-back" class="auth-link-btn">&larr; Editar datos</button>
+              <button type="button" id="btn-fisc-otp-resend" class="auth-link-btn">Reenviar OTP</button>
+            </div>
+            <button type="submit" id="btn-fisc-otp-confirm" class="btn-reportar-top" style="padding: 9px 18px; font-size: 0.84rem;">
+              <span>Verificar y Activar Cuenta</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  
+
+  <!-- Script Principal con Vite Modules -->
+</body>
+</html>

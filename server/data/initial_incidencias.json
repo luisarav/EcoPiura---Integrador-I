@@ -1,0 +1,34 @@
+[
+  {
+    "id": "REP-2026-001",
+    "codigo": "ECO-REP-001",
+    "fecha": "2026-10-12 09:30",
+    "distrito": "Castilla",
+    "titulo": "Acumulación clandestina de desmonte y bolsas",
+    "descripcion": "Descarga de residuos en vía auxiliar cerca al puente Bolognesi.",
+    "lat": -5.195,
+    "lng": -80.612,
+    "volumenEstimado": "Medio (~5 toneladas)",
+    "quemaActiva": false,
+    "reportante": "Monitoreo Académico Castilla",
+    "nivelEvidencia": "Verificado en Campo",
+    "evidencia": "img_reporte_1.jpg",
+    "estado": "Pendiente"
+  },
+  {
+    "id": "REP-2026-002",
+    "codigo": "ECO-REP-002",
+    "fecha": "2026-10-14 17:15",
+    "distrito": "Veintiséis de Octubre",
+    "titulo": "Humo denso por quema no inventariada de cables y basura",
+    "descripcion": "Emisión continua de gases tóxicos a espaldas de la Av. Chulucanas en terreno abierto.",
+    "lat": -5.185,
+    "lng": -80.672,
+    "volumenEstimado": "Alto (~15 toneladas)",
+    "quemaActiva": true,
+    "reportante": "Brigada Ambiental UTP",
+    "nivelEvidencia": "Insumo para Denuncia SINADA",
+    "evidencia": "img_reporte_2.jpg",
+    "estado": "En Inspección"
+  }
+]
