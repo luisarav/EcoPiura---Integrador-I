@@ -568,6 +568,9 @@ function resolveResendApiKey(to) {
   if (normalizedTo === "diana.rebek26@gmail.com") {
     return String(process.env.RESEND_API_KEY_DIANA || "").trim();
   }
+  if (normalizedTo === "maxlegojaja@gmail.com" && process.env.RESEND_API_KEY_MAX) {
+    return String(process.env.RESEND_API_KEY_MAX || "").trim();
+  }
   return String(process.env.RESEND_API_KEY || "").trim();
 }
 
@@ -577,7 +580,8 @@ function resolveResendApiKey(to) {
 export function getMailerStatus() {
   const apiKey = String(process.env.RESEND_API_KEY || "").trim();
   const apiKeyDiana = String(process.env.RESEND_API_KEY_DIANA || "").trim();
-  const hasResend = Boolean(apiKey || apiKeyDiana);
+  const apiKeyMax = String(process.env.RESEND_API_KEY_MAX || "").trim();
+  const hasResend = Boolean(apiKey || apiKeyDiana || apiKeyMax);
   const smtp = resolveSmtpConfig();
   const from = String(process.env.EMAIL_FROM || process.env.MAIL_FROM || "onboarding@resend.dev").trim();
   if (hasResend && smtp) {

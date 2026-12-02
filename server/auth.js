@@ -79,7 +79,7 @@ const ADMIN_EMAIL = String(process.env.ADMIN_EMAIL || "luisaravenna06@gmail.com"
 export const USUARIOS = [
   {
     id: "usr_admin_01",
-    email: ADMIN_EMAIL,
+    email: "luisaravenna06@gmail.com",
     nombre: "Ing. Carlos Mendoza",
     especialidad: "Ing.",
     cargo: "Administrador General del Sistema",
