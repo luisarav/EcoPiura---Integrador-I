@@ -191,10 +191,7 @@ function obtenerIncidenciasVisibles() {
   if (esFiscalizador()) {
     return state.incidencias;
   }
-  return state.incidencias.filter(inc => {
-    if (esReportePropio(inc)) return true;
-    return inc.estado !== "Pendiente" && inc.estado !== "Rechazado";
-  });
+  return state.incidencias.filter(inc => esReportePropio(inc));
 }
 
 function aplicarPermisosRBAC() {
@@ -1837,6 +1834,77 @@ function configurarReportesCiudadanos() {
   }
 
   const form = document.getElementById("form-reporte-ciudadano");
+  const fotoInput = document.getElementById("rep-input-foto");
+  const fotoPreviewWrap = document.getElementById("rep-foto-preview-wrap");
+  const fotoPreviewImg = document.getElementById("rep-foto-preview-img");
+  const btnQuitarFoto = document.getElementById("btn-quitar-foto-reporte");
+  let evidenciaFotoPendiente = null;
+
+  const limpiarFotoPendiente = () => {
+    evidenciaFotoPendiente = null;
+    if (fotoInput) fotoInput.value = "";
+    if (fotoPreviewImg) fotoPreviewImg.src = "";
+    if (fotoPreviewWrap) fotoPreviewWrap.style.display = "none";
+  };
+
+  const comprimirImagenEvidencia = (file) => new Promise((resolve, reject) => {
+    if (!file || !/^image\/(jpeg|jpg|png|webp)$/i.test(file.type)) {
+      reject(new Error("Selecciona una imagen válida (JPG, PNG o WEBP)."));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("No se pudo leer la imagen seleccionada."));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("Archivo de imagen dañado o no compatible."));
+      img.onload = () => {
+        const maxDim = 960;
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          const ratio = Math.min(maxDim / width, maxDim / height);
+          width = Math.round(width * ratio);
+          height = Math.round(height * ratio);
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL("image/jpeg", 0.72));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  fotoInput?.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) {
+      limpiarFotoPendiente();
+      return;
+    }
+    try {
+      const compressedDataUrl = await comprimirImagenEvidencia(file);
+      evidenciaFotoPendiente = compressedDataUrl;
+      if (fotoPreviewImg) fotoPreviewImg.src = compressedDataUrl;
+      if (fotoPreviewWrap) fotoPreviewWrap.style.display = "flex";
+    } catch (err) {
+      limpiarFotoPendiente();
+      mostrarToast(err.message || "Error al procesar la fotografía");
+    }
+  });
+
+  btnQuitarFoto?.addEventListener("click", limpiarFotoPendiente);
+
+  // Visor ampliado de fotografías de evidencia
+  const modalFoto = document.getElementById("modal-foto-evidencia");
+  document.getElementById("btn-cerrar-modal-foto")?.addEventListener("click", () => {
+    modalFoto?.classList.remove("active");
+  });
+  modalFoto?.addEventListener("click", (e) => {
+    if (e.target === modalFoto) modalFoto.classList.remove("active");
+  });
+
   form?.addEventListener("submit", (e) => {
     e.preventDefault();
 
@@ -1869,6 +1937,7 @@ function configurarReportesCiudadanos() {
       lng: state.nuevoReporte.lng,
       quemaActiva: quema,
       nivelEvidencia: nivel,
+      evidenciaFoto: evidenciaFotoPendiente || null,
       estado: "Pendiente",
       reportanteId: state.user?.id || null,
       reportanteEmail: state.user?.email || null,
@@ -1879,6 +1948,7 @@ function configurarReportesCiudadanos() {
     renderizarTablaIncidencias();
     actualizarDashboardCompleto();
     form.reset();
+    limpiarFotoPendiente();
     mostrarToast("Evidencia georreferenciada registrada exitosamente");
 
     // Sincronizar con el servidor seguro
@@ -2062,25 +2132,27 @@ async function eliminarBotadero(id) {
 }
 
 function renderizarTablaIncidencias() {
-  const tbody = document.getElementById("incidencias-table-body");
-  if (!tbody) return;
+  const container = document.getElementById("incidencias-cards-grid");
+  if (!container) return;
 
   const listaVisible = obtenerIncidenciasVisibles();
+  const countBadge = document.getElementById("reports-count-badge");
+  if (countBadge) {
+    countBadge.textContent = `${listaVisible.length} ${listaVisible.length === 1 ? "reporte" : "reportes"}`;
+  }
 
   if (listaVisible.length === 0) {
-    tbody.innerHTML = `
-      <tr>
-        <td colspan="8" style="text-align: center; padding: 28px 16px; color: var(--text-tertiary); font-size: 0.84rem;">
-          ${esCiudadano()
-            ? "Aún no has registrado reportes ciudadanos. Utiliza el formulario de la izquierda para enviar un hallazgo en campo."
-            : "No hay reportes ciudadanos registrados en este momento."}
-        </td>
-      </tr>
+    container.innerHTML = `
+      <div style="grid-column: 1 / -1; text-align: center; padding: 34px 16px; color: var(--text-tertiary); font-size: 0.86rem; background: #F8FAFC; border-radius: 12px; border: 1px dashed #CBD5E1;">
+        ${esCiudadano()
+          ? "Aún no has registrado reportes ciudadanos. Utiliza el formulario de la izquierda para enviar un hallazgo en campo con su fotografía."
+          : "No hay reportes ciudadanos registrados en este momento."}
+      </div>
     `;
     return;
   }
 
-  tbody.innerHTML = listaVisible.map(inc => {
+  container.innerHTML = listaVisible.map(inc => {
     const nivel = inc.nivelEvidencia || "Reporte Comunitario";
     let tagClass = "evidence-tag-community";
     if (nivel.includes("SINADA")) tagClass = "evidence-tag-sinada";
@@ -2096,60 +2168,88 @@ function renderizarTablaIncidencias() {
     let accionesHtml = "";
     if (esFiscalizador()) {
       if (estado === "Pendiente" || estado === "En Inspección") {
-        accionesHtml += `<button type="button" class="btn-table-action btn-table-action-approve btn-aprobar-reporte" data-id="${inc.id}" title="Aprobar y convertir en botadero oficial en el mapa">Aprobar</button> `;
-        accionesHtml += `<button type="button" class="btn-table-action btn-table-action-reject btn-rechazar-reporte" data-id="${inc.id}" title="Rechazar reporte">Rechazar</button> `;
+        accionesHtml += `<button type="button" class="btn-table-action btn-table-action-approve btn-aprobar-reporte" data-id="${inc.id}" title="Aprobar y convertir en botadero oficial en el mapa">Aprobar</button>`;
+        accionesHtml += `<button type="button" class="btn-table-action btn-table-action-reject btn-rechazar-reporte" data-id="${inc.id}" title="Rechazar reporte">Rechazar</button>`;
       }
     }
     if (esAdmin()) {
       accionesHtml += `<button type="button" class="btn-table-action btn-table-action-delete btn-eliminar-reporte" data-id="${inc.id}" title="Eliminar registro">Eliminar</button>`;
     }
     if (!accionesHtml) {
-      accionesHtml = `<span style="font-size: 0.72rem; color: var(--text-tertiary);">${esCiudadano() ? "Enviado" : "Solo lectura"}</span>`;
+      accionesHtml = `<span style="font-size: 0.74rem; color: var(--text-tertiary); font-weight: 600;">${esCiudadano() ? "Enviado para verificación" : "Solo lectura"}</span>`;
     }
 
+    const tieneFoto = typeof inc.evidenciaFoto === "string" && inc.evidenciaFoto.startsWith("data:image/");
+    const fotoHtml = tieneFoto
+      ? `<button type="button" class="report-card-photo-btn btn-ver-foto-reporte" data-id="${esc(inc.id)}" title="Ampliar fotografía de evidencia">
+           <img src="${esc(inc.evidenciaFoto)}" alt="Evidencia de ${esc(inc.codigo)}">
+           <span class="report-card-photo-zoom">Ver foto</span>
+         </button>`
+      : "";
+
+    const reportanteHtml = esFiscalizador() && inc.reportante
+      ? `<div class="report-card-author-line">Reportado por: <strong>${esc(inc.reportante)}</strong></div>`
+      : "";
+
     return `
-      <tr>
-        <td><strong>${esc(inc.codigo)}</strong></td>
-        <td>${esc(inc.fecha)}</td>
-        <td><strong>${esc(inc.distrito)}</strong></td>
-        <td>
-          <div style="font-weight: 700;">${esc(inc.titulo)}</div>
-          <small style="color: var(--text-tertiary);">${esc(inc.descripcion)}</small>
-          <div style="font-size: 0.68rem; color: var(--text-muted); margin-top: 2px;">
-            Coord: ${inc.lat ? inc.lat.toFixed(4) : "-"}, ${inc.lng ? inc.lng.toFixed(4) : "-"}
+      <article class="report-evidence-card">
+        <div class="report-card-header">
+          <div>
+            <div class="report-card-code">${esc(inc.codigo)} · ${esc(inc.distrito)}</div>
+            <div class="report-card-meta-line">${esc(inc.fecha)}</div>
           </div>
-        </td>
-        <td>
-          ${inc.quemaActiva ? `<span class="risk-tag risk-tag-fire">${ICONS.flame} Sí</span>` : `<span>No</span>`}
-        </td>
-        <td>
-          <span class="evidence-tag ${tagClass}">
-            ${esc(nivel)}
-          </span>
-        </td>
-        <td>
-          <span class="report-status-badge ${estadoClass}">
-            ${esc(estado)}
-          </span>
-        </td>
-        <td>
-          <div style="display: flex; gap: 4px; align-items: center; flex-wrap: wrap;">
-            ${accionesHtml}
+          <span class="report-status-badge ${estadoClass}">${esc(estado)}</span>
+        </div>
+
+        <div class="report-card-body">
+          <div class="report-card-text">
+            <h4 class="report-card-title">${esc(inc.titulo)}</h4>
+            <p class="report-card-desc">${esc(inc.descripcion)}</p>
           </div>
-        </td>
-      </tr>
+          ${fotoHtml}
+        </div>
+
+        <div class="report-card-tags">
+          <span class="evidence-tag ${tagClass}">${esc(nivel)}</span>
+          ${inc.quemaActiva ? `<span class="risk-tag risk-tag-fire">${ICONS.flame} Quema activa</span>` : `<span class="report-card-coord-pill">Sin quema</span>`}
+          <span class="report-card-coord-pill">${inc.lat ? Number(inc.lat).toFixed(4) : "-"}, ${inc.lng ? Number(inc.lng).toFixed(4) : "-"}</span>
+        </div>
+
+        ${reportanteHtml}
+
+        <div class="report-card-footer">
+          <span style="font-size: 0.72rem; color: var(--text-tertiary);">${tieneFoto ? "Con foto adjunta" : "Sin fotografía"}</span>
+          <div class="report-card-actions">${accionesHtml}</div>
+        </div>
+      </article>
     `;
   }).join("");
 
-  tbody.querySelectorAll(".btn-aprobar-reporte").forEach(btn => {
+  container.querySelectorAll(".btn-ver-foto-reporte").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-id");
+      const inc = state.incidencias.find(i => i.id === id);
+      if (!inc?.evidenciaFoto) return;
+      const modal = document.getElementById("modal-foto-evidencia");
+      const img = document.getElementById("modal-foto-img");
+      const tit = document.getElementById("modal-foto-titulo");
+      const sub = document.getElementById("modal-foto-subtitulo");
+      if (img) img.src = inc.evidenciaFoto;
+      if (tit) tit.textContent = `${inc.codigo} — ${inc.titulo}`;
+      if (sub) sub.textContent = `${inc.distrito} · ${inc.fecha} · Estado: ${inc.estado}`;
+      modal?.classList.add("active");
+    });
+  });
+
+  container.querySelectorAll(".btn-aprobar-reporte").forEach(btn => {
     btn.addEventListener("click", () => aprobarReporte(btn.getAttribute("data-id")));
   });
 
-  tbody.querySelectorAll(".btn-rechazar-reporte").forEach(btn => {
+  container.querySelectorAll(".btn-rechazar-reporte").forEach(btn => {
     btn.addEventListener("click", () => rechazarReporte(btn.getAttribute("data-id")));
   });
 
-  tbody.querySelectorAll(".btn-eliminar-reporte").forEach(btn => {
+  container.querySelectorAll(".btn-eliminar-reporte").forEach(btn => {
     btn.addEventListener("click", () => eliminarReporte(btn.getAttribute("data-id")));
   });
 }

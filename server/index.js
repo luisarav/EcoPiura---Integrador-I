@@ -610,15 +610,13 @@ const server = http.createServer(async (req, res) => {
       const user = getUserFromRequest(req);
       let reportes = getReportes();
 
-      if (!user || user.rol === ROLES.CIUDADANO) {
-        reportes = reportes.filter(r => {
-          const esPropio = user && (
-            (r.reportanteId && r.reportanteId === user.id) ||
-            (r.reportanteEmail && user.email && r.reportanteEmail.toLowerCase() === user.email.toLowerCase())
-          );
-          const esValidado = r.estado !== "Pendiente" && r.estado !== "Rechazado";
-          return esPropio || esValidado;
-        });
+      if (!user) {
+        reportes = [];
+      } else if (user.rol === ROLES.CIUDADANO) {
+        reportes = reportes.filter(r =>
+          (r.reportanteId && r.reportanteId === user.id) ||
+          (r.reportanteEmail && user.email && r.reportanteEmail.toLowerCase() === user.email.toLowerCase())
+        );
       }
 
       return sendJson(res, 200, {
@@ -630,7 +628,7 @@ const server = http.createServer(async (req, res) => {
     // 9. Registrar Reporte Ciudadano (POST /api/reportes) - Ciudadano / Cualquier usuario
     if (pathname === "/api/reportes" && method === "POST") {
       const user = getUserFromRequest(req);
-      const body = await parseJsonBody(req);
+      const body = await parseJsonBody(req, 3 * 1024 * 1024);
 
       try {
         const nuevoReporte = addReporte(body, user, ip);

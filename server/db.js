@@ -321,6 +321,19 @@ export function addReporte(rawReporte, usuario, ip) {
     throw new Error("La ubicación del reporte debe estar dentro del departamento de Piura");
   }
 
+  let evidenciaFoto = null;
+  if (typeof rawReporte.evidenciaFoto === "string" && rawReporte.evidenciaFoto.trim()) {
+    const rawFoto = rawReporte.evidenciaFoto.trim();
+    const isValidImageDataUrl = /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(rawFoto);
+    if (!isValidImageDataUrl) {
+      throw new Error("Formato de fotografía inválido. Usa JPG, PNG o WEBP.");
+    }
+    if (rawFoto.length > 2.5 * 1024 * 1024) {
+      throw new Error("La fotografía es demasiado pesada. Máximo 2 MB.");
+    }
+    evidenciaFoto = rawFoto;
+  }
+
   const maxCorrelativo = store.incidencias.reduce((max, item) => {
     const match = String(item.codigo || item.id || "").match(/(\d+)$/);
     return Math.max(max, match ? parseInt(match[1], 10) : 0);
@@ -337,6 +350,7 @@ export function addReporte(rawReporte, usuario, ip) {
     lng,
     quemaActiva: Boolean(rawReporte.quemaActiva),
     nivelEvidencia,
+    evidenciaFoto,
     estado: "Pendiente",
     reportanteId: usuario?.id || null,
     reportanteEmail: usuario?.email || null,

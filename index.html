@@ -882,6 +882,18 @@
             </div>
 
             <div class="filter-item">
+              <label class="filter-label" for="rep-input-foto">Fotografía de Evidencia (Opcional, para verificación)</label>
+              <div class="report-photo-upload-box">
+                <input type="file" id="rep-input-foto" accept="image/jpeg,image/png,image/webp" class="report-photo-file-input">
+                <div id="rep-foto-preview-wrap" class="report-photo-preview-wrap" style="display: none;">
+                  <img id="rep-foto-preview-img" src="" alt="Vista previa de evidencia">
+                  <button type="button" id="btn-quitar-foto-reporte" class="btn-quitar-foto-reporte">Quitar foto</button>
+                </div>
+              </div>
+              <small style="color: var(--text-tertiary); font-size: 0.72rem;">Adjunta una foto real del botadero o quema para acelerar la aprobación del Fiscalizador.</small>
+            </div>
+
+            <div class="filter-item">
               <label class="checkbox-row">
                 <input type="checkbox" id="rep-input-quema">
                 <span class="custom-checkbox"></span>
@@ -897,26 +909,29 @@
         </div>
 
         <div class="reports-table-card" id="reports-table-card">
-          <h3 class="chart-card-title" id="reports-table-title">Evidencias Georreferenciadas Registradas</h3>
-          <div class="table-responsive">
-            <table class="ahp-ranking-table">
-              <thead>
-                <tr>
-                  <th>Código</th>
-                  <th>Fecha</th>
-                  <th>Distrito</th>
-                  <th>Descripción / Coordenadas</th>
-                  <th>Quema</th>
-                  <th>Nivel de Evidencia / Uso</th>
-                  <th>Estado</th>
-                  <th>Acciones</th>
-                </tr>
-              </thead>
-              <tbody id="incidencias-table-body"></tbody>
-            </table>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <h3 class="chart-card-title" id="reports-table-title" style="margin: 0;">Evidencias Georreferenciadas Registradas</h3>
+            <span id="reports-count-badge" class="reports-count-badge">0 reportes</span>
           </div>
+          <div id="incidencias-cards-grid" class="reports-cards-grid"></div>
         </div>
 
+      </div>
+
+      <!-- Modal Visor de Fotografía de Evidencia -->
+      <div class="drawer-overlay" id="modal-foto-evidencia">
+        <div class="modal-box evidence-photo-modal-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px;">
+            <div>
+              <h3 id="modal-foto-titulo" style="margin: 0; font-size: 1rem; font-weight: 800; color: var(--text-primary);">Fotografía de Evidencia</h3>
+              <p id="modal-foto-subtitulo" style="margin: 2px 0 0 0; font-size: 0.78rem; color: var(--text-tertiary);"></p>
+            </div>
+            <button type="button" id="btn-cerrar-modal-foto" class="modal-close-btn" aria-label="Cerrar visor">&times;</button>
+          </div>
+          <div class="evidence-photo-modal-body">
+            <img id="modal-foto-img" src="" alt="Evidencia fotográfica ampliada">
+          </div>
+        </div>
       </div>
 
     </div>
