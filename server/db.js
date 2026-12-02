@@ -7,6 +7,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ROLES, USUARIOS, hashPassword, validatePasswordPolicy } from "./auth.js";
+import { initPostgres, queuePostgresSync, getDbStatus } from "./postgres.js";
+
+export { getDbStatus };
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -88,11 +91,12 @@ function createDefaultFiscalizadorSeed() {
 }
 
 /**
- * Carga o inicializa el almacén de datos
+ * Carga o inicializa el almacén de datos (PostgreSQL si DATABASE_URL está configurado, o store.json)
  */
-export function initStore() {
+export async function initStore() {
   fs.mkdirSync(DATA_DIR, { recursive: true });
 
+  let loadedFromFile = false;
   if (fs.existsSync(STORE_FILE)) {
     try {
       const data = JSON.parse(fs.readFileSync(STORE_FILE, "utf8"));
@@ -107,56 +111,65 @@ export function initStore() {
         ciudadanos: Array.isArray(data.ciudadanos) ? data.ciudadanos : [],
         notifications: Array.isArray(data.notifications) ? data.notifications : []
       };
-      if (!Array.isArray(data.fiscalizadores)) {
-        saveStore();
-      }
-      return;
+      loadedFromFile = true;
     } catch (e) {
       console.warn("[DB] Error al leer store.json, re-sembrando datos iniciales:", e.message);
     }
   }
 
-  // Cargar semillas iniciales
-  let initialAreas = [];
-  let initialIncidencias = [];
+  if (!loadedFromFile) {
+    // Cargar semillas iniciales
+    let initialAreas = [];
+    let initialIncidencias = [];
 
-  if (fs.existsSync(INITIAL_AREAS_FILE)) {
-    try {
-      initialAreas = JSON.parse(fs.readFileSync(INITIAL_AREAS_FILE, "utf8"));
-    } catch {}
+    if (fs.existsSync(INITIAL_AREAS_FILE)) {
+      try {
+        initialAreas = JSON.parse(fs.readFileSync(INITIAL_AREAS_FILE, "utf8"));
+      } catch {}
+    }
+
+    if (fs.existsSync(INITIAL_INCIDENCIAS_FILE)) {
+      try {
+        initialIncidencias = JSON.parse(fs.readFileSync(INITIAL_INCIDENCIAS_FILE, "utf8"));
+      } catch {}
+    }
+
+    store = {
+      areas: initialAreas,
+      incidencias: initialIncidencias,
+      fiscalizadores: createDefaultFiscalizadorSeed(),
+      ciudadanos: [],
+      notifications: [],
+      auditLogs: [
+        {
+          id: "log_init",
+          fecha: new Date().toISOString(),
+          accion: "SISTEMA_INICIALIZADO",
+          usuario: "system",
+          detalles: "Base de datos inicializada con áreas degradadas OEFA y reportes iniciales.",
+          ip: "127.0.0.1"
+        }
+      ]
+    };
   }
 
-  if (fs.existsSync(INITIAL_INCIDENCIAS_FILE)) {
-    try {
-      initialIncidencias = JSON.parse(fs.readFileSync(INITIAL_INCIDENCIAS_FILE, "utf8"));
-    } catch {}
+  // Si hay DATABASE_URL configurado, inicializar PostgreSQL y usar sus datos persistentes
+  const pgResult = await initPostgres(USUARIOS, store);
+  if (pgResult.ok && pgResult.data) {
+    store = pgResult.data;
+    return;
   }
 
-  store = {
-    areas: initialAreas,
-    incidencias: initialIncidencias,
-    fiscalizadores: createDefaultFiscalizadorSeed(),
-    ciudadanos: [],
-    notifications: [],
-    auditLogs: [
-      {
-        id: "log_init",
-        fecha: new Date().toISOString(),
-        accion: "SISTEMA_INICIALIZADO",
-        usuario: "system",
-        detalles: "Base de datos inicializada con áreas degradadas OEFA y reportes iniciales.",
-        ip: "127.0.0.1"
-      }
-    ]
-  };
-
-  saveStore();
+  if (!loadedFromFile) {
+    saveStore();
+  }
 }
 
 /**
- * Persiste el almacén en disco de forma atómica
+ * Persiste el almacén en PostgreSQL (si está activo) y en disco local de forma atómica
  */
 export function saveStore() {
+  queuePostgresSync(store);
   try {
     const tmpFile = `${STORE_FILE}.tmp`;
     fs.writeFileSync(tmpFile, JSON.stringify(store, null, 2), "utf8");

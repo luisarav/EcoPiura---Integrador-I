@@ -59,7 +59,8 @@ import {
   markNotificationRead,
   markAllNotificationsRead,
   getAuditLogs,
-  logAudit
+  logAudit,
+  getDbStatus
 } from "./db.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -212,7 +213,7 @@ function serveStaticFile(req, res, pathname) {
 }
 
 // Inicializar base de datos y vincular lookup de usuarios dinámicos + SSE
-initStore();
+await initStore();
 setUserLookup(getFiscalizadoresRaw);
 
 const sseClients = new Set();
@@ -259,11 +260,13 @@ const server = http.createServer(async (req, res) => {
     // 1. Healthcheck y Verificación de Cabeceras
     if (pathname === "/api/health" && method === "GET") {
       const mailerStatus = getMailerStatus();
+      const dbStatus = getDbStatus();
       return sendJson(res, 200, {
         status: "ok",
         app: "ECOPIURA Server",
         version: "2.0.0-security",
         cspStrict: true,
+        database: dbStatus.engine,
         mailer: mailerStatus.provider,
         timestamp: new Date().toISOString()
       });
@@ -302,29 +305,32 @@ const server = http.createServer(async (req, res) => {
         });
       }
 
-      // 2FA obligatorio por código OTP para rol ADMIN (enviado exclusivamente vía Resend a ADMIN_EMAIL, sin exponer el código)
+      // 2FA obligatorio por código OTP para rol ADMIN (enviado directamente al correo del Administrador)
       if (authResult.requiresOtp) {
+        const adminRecipientEmail = authResult.user.email;
         const challenge = createOtpChallenge({
           purpose: "ADMIN_2FA",
-          email: authResult.user.email,
+          email: adminRecipientEmail,
           payload: {
             userId: authResult.user.id,
-            otpRecipientEmail: ADMIN_EMAIL
+            nombre: authResult.user.nombre,
+            otpRecipientEmail: adminRecipientEmail
           }
         });
         try {
           const mailRes = await sendOtpEmail({
-            to: ADMIN_EMAIL,
+            to: adminRecipientEmail,
             otp: challenge.otp,
             purpose: "ADMIN_2FA",
             recipientName: authResult.user.nombre
           });
-          logAudit("ADMIN_2FA_OTP_ENVIADO", authResult.user, "Código OTP 2FA enviado por correo al Administrador", ip);
+          logAudit("ADMIN_2FA_OTP_ENVIADO", authResult.user, `Código OTP 2FA enviado por correo a ${mailRes.maskedEmail}`, ip);
 
           return sendJson(res, 200, {
             ok: true,
             requiresOtp: true,
             challengeId: challenge.challengeId,
+            maskedEmail: mailRes.maskedEmail,
             expiresInSeconds: challenge.expiresInSeconds,
             deliveryMode: mailRes.deliveryMode
           });
@@ -422,7 +428,7 @@ const server = http.createServer(async (req, res) => {
 
       const isAdminOtp = regenerated.purpose === "ADMIN_2FA";
       const recipientEmail = isAdminOtp
-        ? (regenerated.payload?.otpRecipientEmail || ADMIN_EMAIL)
+        ? (regenerated.payload?.otpRecipientEmail || regenerated.email)
         : regenerated.email;
 
       try {
@@ -436,7 +442,7 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 200, {
           ok: true,
           challengeId: regenerated.challengeId,
-          ...(isAdminOtp ? {} : { maskedEmail: mailRes.maskedEmail }),
+          maskedEmail: mailRes.maskedEmail,
           expiresInSeconds: regenerated.expiresInSeconds,
           deliveryMode: mailRes.deliveryMode
         });
@@ -1096,10 +1102,12 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, HOST, () => {
   const mailerInfo = getMailerStatus();
+  const dbInfo = getDbStatus();
   console.log("=================================================================");
   console.log("   SERVIDOR SEGURO ECOPIURA - PRODUCCIÓN & SEGURIDAD ESTRICTA   ");
   console.log("=================================================================");
   console.log(`[INFO] Servidor activo en http://localhost:${PORT}`);
+  console.log(`[DB] Base de datos activa: ${dbInfo.engine.toUpperCase()}`);
   console.log(`[MAILER] Modo de correo: ${mailerInfo.configured ? `${mailerInfo.provider.toUpperCase()} (${mailerInfo.from})` : "NO CONFIGURADO (falta RESEND_API_KEY)"}`);
   console.log(`[SEGURIDAD] Content Security Policy (CSP): ESTRICTA (script-src 'self')`);
   console.log(`[SEGURIDAD] Cabeceras: X-Content-Type-Options, X-Frame-Options, HSTS, SameSite=Strict`);

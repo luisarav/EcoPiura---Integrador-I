@@ -28,24 +28,18 @@
         <h1 class="auth-gate-title">ECO<span>PIURA</span></h1>
       </div>
 
-      <!-- Selector de flujo: Iniciar Sesión vs Registro Ciudadano (solo visible para Ciudadano) -->
-      <div class="auth-mode-tabs" id="auth-mode-tabs" style="display: none;">
+      <!-- Selector de flujo: Iniciar Sesión vs Registro Ciudadano -->
+      <div class="auth-mode-tabs" id="auth-mode-tabs">
         <button type="button" class="auth-mode-tab active" data-auth-mode="login">Iniciar Sesión</button>
         <button type="button" class="auth-mode-tab" data-auth-mode="register">Registro Ciudadano</button>
       </div>
 
       <!-- FLUJO 1: INICIO DE SESIÓN MINIMALISTA -->
       <div id="gate-view-login">
-        <div class="auth-role-segmented" aria-label="Acceso rápido por rol">
-          <button type="button" class="auth-role-pill" data-gate-role="ciudadano">Ciudadano</button>
-          <button type="button" class="auth-role-pill" data-gate-role="fiscalizador">Fiscalizador</button>
-          <button type="button" class="auth-role-pill active" data-gate-role="admin">Admin</button>
-        </div>
-
         <form id="form-gate-login" class="auth-gate-form">
           <div class="filter-item">
             <label class="filter-label" for="gate-input-email">Correo electrónico</label>
-            <input type="email" id="gate-input-email" class="custom-select" placeholder="Correo de administrador" required>
+            <input type="email" id="gate-input-email" class="custom-select" placeholder="tu.correo@ejemplo.com" required>
           </div>
 
           <div class="filter-item">
@@ -66,7 +60,7 @@
           </button>
         </form>
 
-        <div class="auth-minimal-switch" id="gate-login-register-switch" style="display: none;">
+        <div class="auth-minimal-switch" id="gate-login-register-switch">
           <span>¿Eres ciudadano y no tienes cuenta?</span>
           <button type="button" id="btn-go-register-ciudadano" class="auth-link-btn">Regístrate aquí</button>
         </div>

@@ -3165,42 +3165,36 @@ function configurarModuloAuth() {
   const gateOtpCtrl = configurarInputsOtp("gate-otp-digits");
   const gateOtpTimer = crearTemporizadorOtp("gate-otp-timer");
   let gateOtpState = null;
-  let selectedGateRole = document.querySelector("[data-gate-role].active")?.getAttribute("data-gate-role") || "admin";
   let currentGateMode = "login";
 
   const syncRegisterVisibility = () => {
-    const isCiudadano = selectedGateRole === "ciudadano";
     if (registerTab) {
-      registerTab.style.display = isCiudadano ? "" : "none";
+      registerTab.style.display = "";
     }
     if (registerSwitch) {
-      registerSwitch.style.display = isCiudadano ? "flex" : "none";
+      registerSwitch.style.display = currentGateMode === "login" ? "flex" : "none";
     }
     if (modeTabs) {
-      const showTabs = currentGateMode !== "otp" && (isCiudadano || currentGateMode === "register");
+      const showTabs = currentGateMode !== "otp";
       modeTabs.style.display = showTabs ? "grid" : "none";
-      modeTabs.style.gridTemplateColumns = isCiudadano ? "1fr 1fr" : "1fr";
+      modeTabs.style.gridTemplateColumns = "1fr 1fr";
     }
   };
 
   const setGateView = (mode) => {
-    let targetMode = mode;
-    if (targetMode === "register" && selectedGateRole !== "ciudadano") {
-      targetMode = "login";
-    }
-    currentGateMode = targetMode;
+    currentGateMode = mode;
 
-    if (viewLogin) viewLogin.style.display = targetMode === "login" ? "block" : "none";
-    if (viewRegister) viewRegister.style.display = targetMode === "register" ? "block" : "none";
-    if (viewOtp) viewOtp.style.display = targetMode === "otp" ? "block" : "none";
+    if (viewLogin) viewLogin.style.display = mode === "login" ? "block" : "none";
+    if (viewRegister) viewRegister.style.display = mode === "register" ? "block" : "none";
+    if (viewOtp) viewOtp.style.display = mode === "otp" ? "block" : "none";
 
     document.querySelectorAll(".auth-mode-tab").forEach(tab => {
-      tab.classList.toggle("active", tab.getAttribute("data-auth-mode") === targetMode);
+      tab.classList.toggle("active", tab.getAttribute("data-auth-mode") === mode);
     });
 
     syncRegisterVisibility();
 
-    if (targetMode !== "otp") {
+    if (mode !== "otp") {
       gateOtpTimer.stop();
       gateOtpState = null;
       gateOtpCtrl?.clear();
@@ -3216,13 +3210,11 @@ function configurarModuloAuth() {
   document.querySelectorAll(".auth-mode-tab").forEach(tab => {
     tab.addEventListener("click", () => {
       const mode = tab.getAttribute("data-auth-mode") || "login";
-      if (mode === "register" && selectedGateRole !== "ciudadano") return;
       setGateView(mode);
     });
   });
 
   document.getElementById("btn-go-register-ciudadano")?.addEventListener("click", () => {
-    if (selectedGateRole !== "ciudadano") return;
     setGateView("register");
   });
 
@@ -3245,30 +3237,6 @@ function configurarModuloAuth() {
     const isHidden = gatePassInput.type === "password";
     gatePassInput.type = isHidden ? "text" : "password";
     btnToggleGatePass.title = isHidden ? "Ocultar contraseña" : "Mostrar contraseña";
-  });
-
-  // Selector de rol en Login Minimalista (sin credenciales quemadas)
-  document.querySelectorAll("[data-gate-role]").forEach(pill => {
-    pill.addEventListener("click", () => {
-      const role = pill.getAttribute("data-gate-role") || "ciudadano";
-      selectedGateRole = role;
-      const emailInput = document.getElementById("gate-input-email");
-      const passInput = document.getElementById("gate-input-pass");
-      if (emailInput) {
-        emailInput.value = "";
-        emailInput.placeholder = role === "admin"
-          ? "Correo de administrador"
-          : role === "fiscalizador"
-            ? "Correo institucional"
-            : "tu.correo@ejemplo.com";
-      }
-      if (passInput) {
-        passInput.value = "";
-      }
-      document.querySelectorAll("[data-gate-role]").forEach(p => p.classList.toggle("active", p === pill));
-      syncRegisterVisibility();
-      mostrarAlertaCaja(loginAlert, "");
-    });
   });
 
   // 1. Login Form (con salto a OTP 2FA para Admin)

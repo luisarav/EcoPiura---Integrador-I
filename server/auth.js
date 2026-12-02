@@ -70,6 +70,7 @@ export function verifyPassword(password, hash, salt) {
 
 // Cuentas de demostración iniciales con contraseñas pre-hasheadas
 const adminCreds = hashPassword("Admin#2026!", "salt_admin_ecopiura_2026");
+const adminMaxCreds = hashPassword("Max123!", "salt_admin_max_ecopiura_2026");
 const fiscalCreds = hashPassword("Fiscal#2026!", "salt_fiscal_ecopiura_2026");
 const ciudadCreds = hashPassword("Ciudadano#2026!", "salt_ciudad_ecopiura_2026");
 
@@ -86,6 +87,17 @@ export const USUARIOS = [
     estado: "Activo",
     hash: adminCreds.hash,
     salt: adminCreds.salt
+  },
+  {
+    id: "usr_admin_02",
+    email: "maxlegojaja@gmail.com",
+    nombre: "Administrador EcoPiura",
+    especialidad: "Ing.",
+    cargo: "Administrador del Sistema",
+    rol: ROLES.ADMIN,
+    estado: "Activo",
+    hash: adminMaxCreds.hash,
+    salt: adminMaxCreds.salt
   },
   {
     id: "usr_fiscal_02",
