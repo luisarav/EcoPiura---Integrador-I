@@ -960,40 +960,40 @@
         </div>
       </div>
 
-      <!-- MÓDULO RÁPIDO PARA AGREGAR NUEVO BOTADERO (FÁCIL Y ENTENDIBLE) -->
-      <div class="ahp-box" id="modulo-ingesta-rapida" style="border: 2px dashed #059669; background: #F0FDF4; padding: 22px; margin-bottom: 24px;">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+      <!-- MÓDULO RÁPIDO PARA AGREGAR NUEVO BOTADERO (FORMULARIO LIMPIO) -->
+      <div class="ahp-box ingesta-card-shell" id="modulo-ingesta-rapida">
+        <div class="ingesta-card-header">
           <div>
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <span class="ahp-tag-pill" style="background: #D1FAE5; color: #047857; font-weight: 700;">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span class="ahp-tag-pill" style="background: #ECFDF5; color: #047857; font-weight: 700;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 <span>Registro de Nuevos Puntos</span>
               </span>
-              <span style="font-size: 0.78rem; font-weight: 700; color: #047857;">Validación Automática en Vivo</span>
+              <span style="font-size: 0.78rem; font-weight: 700; color: #059669;">Validación Automática en Vivo</span>
             </div>
-            <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--text-primary); margin: 6px 0 2px 0;">
+            <h3 style="font-size: 1.18rem; font-weight: 800; color: var(--text-primary); margin: 8px 0 4px 0;">
               Agregar Nuevo Botadero a la Plataforma
             </h3>
-            <p style="font-size: 0.82rem; color: var(--text-secondary); margin: 0; max-width: 780px;">
-              ¿Identificaste un botadero no registrado en tu trabajo de campo? Escribe sus datos aquí. El sistema comprobará que esté dentro de Piura, que no esté duplicado y calculará su nivel de riesgo automáticamente para añadirlo al mapa y al CSV.
+            <p style="font-size: 0.84rem; color: var(--text-secondary); margin: 0; max-width: 760px; line-height: 1.45;">
+              ¿Identificaste un botadero no registrado en tu trabajo de campo? Completa el formulario. El sistema validará que esté en Piura, que no esté duplicado y calculará su nivel de riesgo automáticamente.
             </p>
           </div>
 
-          <div style="text-align: right;">
-            <span style="font-size: 0.75rem; color: var(--text-tertiary); display: block;">Base Activa</span>
-            <span id="badge-contador-total-areas" style="font-size: 1.25rem; font-weight: 900; color: #047857;">91 Botaderos</span>
+          <div class="ingesta-counter-pill">
+            <span style="font-size: 0.72rem; color: var(--text-tertiary); display: block;">Base Activa</span>
+            <span id="badge-contador-total-areas" style="font-size: 1.15rem; font-weight: 900; color: #047857;">91 Botaderos</span>
           </div>
         </div>
 
-        <form id="form-ingesta-rapida" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; background: #FFFFFF; padding: 18px; border-radius: var(--radius-md); border: 1px solid var(--border-light);">
+        <form id="form-ingesta-rapida" class="ingesta-form-grid">
 
           <div class="filter-item">
-            <label class="filter-label">Nombre del Botadero / Vertedero</label>
+            <label class="filter-label" for="ing-nombre">Nombre del Botadero / Vertedero</label>
             <input type="text" id="ing-nombre" class="custom-select" minlength="3" maxlength="80" placeholder="Ej. Botadero Quebrada El Cenizo" required>
           </div>
 
           <div class="filter-item">
-            <label class="filter-label">Distrito de Piura</label>
+            <label class="filter-label" for="ing-distrito">Distrito de Piura</label>
             <select id="ing-distrito" class="custom-select">
               <option value="Piura">Piura (UBIGEO 200101)</option>
               <option value="Castilla">Castilla (UBIGEO 200104)</option>
@@ -1019,58 +1019,58 @@
 
           <div class="filter-item">
             <label class="filter-label">Coordenadas (Latitud, Longitud)</label>
-            <div style="display: flex; gap: 6px;">
-              <input type="number" step="any" id="ing-lat" class="custom-select" placeholder="-5.1850" required style="width: 50%;">
-              <input type="number" step="any" id="ing-lng" class="custom-select" placeholder="-80.6200" required style="width: 50%;">
+            <div class="ingesta-split-row">
+              <input type="number" step="any" id="ing-lat" class="custom-select" placeholder="Lat: -5.1850" required>
+              <input type="number" step="any" id="ing-lng" class="custom-select" placeholder="Lng: -80.6200" required>
             </div>
-            <small style="color: var(--text-tertiary); font-size: 0.68rem;">Rango Piura: Lat [-6.2 a -4.0], Lng [-81.5 a -79.0]</small>
+            <small style="color: var(--text-tertiary); font-size: 0.7rem;">Rango Piura: Lat [-6.2 a -4.0], Lng [-81.5 a -79.0]</small>
           </div>
 
           <div class="filter-item">
             <label class="filter-label">Extensión (ha) y Disposición (t/d)</label>
-            <div style="display: flex; gap: 6px;">
-              <input type="number" step="any" id="ing-extension" class="custom-select" min="0.1" max="1000" placeholder="Hectáreas (ej. 8.5)" required style="width: 50%;">
-              <input type="number" step="any" id="ing-toneladas" class="custom-select" min="0.1" max="2000" placeholder="Ton/día (ej. 45)" required style="width: 50%;">
+            <div class="ingesta-split-row">
+              <input type="number" step="any" id="ing-extension" class="custom-select" min="0.1" max="1000" placeholder="Hectáreas (ej. 8.5)" required>
+              <input type="number" step="any" id="ing-toneladas" class="custom-select" min="0.1" max="2000" placeholder="Ton/día (ej. 45)" required>
             </div>
           </div>
 
           <div class="filter-item">
-            <label class="filter-label">Distancia a Río / Canal (km)</label>
-            <input type="number" step="any" id="ing-distancia-rio" class="custom-select" min="0" max="100" placeholder="Ej. 1.2 km" required>
+            <label class="filter-label" for="ing-distancia-rio">Distancia a Río / Canal (km)</label>
+            <input type="number" step="any" id="ing-distancia-rio" class="custom-select" min="0" max="100" placeholder="Ej. 1.2" required>
           </div>
 
           <div class="filter-item">
-            <label class="filter-label">Categoría OEFA</label>
+            <label class="filter-label" for="ing-categoria">Categoría OEFA</label>
             <select id="ing-categoria" class="custom-select">
               <option value="Reconversión">Área para Reconversión (Celda Transitoria)</option>
               <option value="Recuperación">Área para Clausura y Recuperación</option>
             </select>
           </div>
 
-          <div class="filter-item" style="display: flex; flex-direction: column; justify-content: center; gap: 8px;">
+          <div class="filter-item ingesta-checks-row" style="grid-column: 1 / -1;">
             <label class="checkbox-row" style="margin: 0;">
               <input type="checkbox" id="ing-quema" checked>
               <span class="custom-checkbox"></span>
-              <span style="font-size: 0.82rem; font-weight: 600;">¿Presenta quema activa de basura?</span>
+              <span style="font-size: 0.84rem; font-weight: 600;">¿Presenta quema activa de basura?</span>
             </label>
             <label class="checkbox-row" style="margin: 0;">
               <input type="checkbox" id="ing-cerdos">
               <span class="custom-checkbox"></span>
-              <span style="font-size: 0.82rem; font-weight: 600;">¿Crianza clandestina de porcinos?</span>
+              <span style="font-size: 0.84rem; font-weight: 600;">¿Crianza clandestina de porcinos?</span>
             </label>
           </div>
 
-          <div class="filter-item" style="grid-column: 1 / -1;">
-            <div id="ing-audit-feedback" style="display: none; padding: 12px; border-radius: var(--radius-sm); font-size: 0.82rem; margin-bottom: 4px;"></div>
+          <div class="filter-item ingesta-footer-block" style="grid-column: 1 / -1;">
+            <div id="ing-audit-feedback" style="display: none; padding: 12px; border-radius: var(--radius-sm); font-size: 0.82rem; margin-bottom: 10px;"></div>
             
-            <div class="ingesta-actions-row" style="display: flex; gap: 10px; justify-content: flex-end; align-items: center; margin-top: 6px; flex-wrap: wrap;">
-              <button type="button" id="btn-autollenar-ejemplo-oefa" class="btn-secondary-action" style="font-size: 0.78rem;">
+            <div class="ingesta-actions-row">
+              <button type="button" id="btn-autollenar-ejemplo-oefa" class="btn-secondary-action" style="font-size: 0.8rem;">
                 Llenar Ejemplo de Prueba
               </button>
               <button type="button" id="btn-auditar-ingesta" class="btn-secondary-action" style="font-weight: 700; color: #047857; font-size: 0.8rem;">
                 Comprobar y Validar Datos
               </button>
-              <button type="submit" id="btn-guardar-ingesta" class="btn-reportar-top" style="padding: 9px 18px;">
+              <button type="submit" id="btn-guardar-ingesta" class="btn-reportar-top" style="padding: 10px 20px;">
                 <span data-icon="plus"></span>
                 <span>Guardar y Agregar al Mapa</span>
               </button>

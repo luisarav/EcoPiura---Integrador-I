@@ -5093,3 +5093,103 @@ body {
     height: 150px;
   }
 }
+
+/* ==========================================================================
+   FORMULARIO DE INGESTA DE BOTADEROS Y REFUERZO RESPONSIVE GLOBAL
+   ========================================================================== */
+.ingesta-card-shell {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.ingesta-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.ingesta-counter-pill {
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  border-radius: 12px;
+  padding: 8px 14px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.ingesta-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ingesta-form-grid .custom-select {
+  width: 100%;
+  min-width: 0;
+}
+
+.ingesta-split-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ingesta-checks-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 12px 14px;
+  background: #F8FAFC;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+}
+
+.ingesta-footer-block {
+  padding-top: 14px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.ingesta-actions-row {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.view-section {
+  overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+  .ingesta-card-shell {
+    padding: 18px 14px;
+  }
+  .ingesta-counter-pill {
+    text-align: left;
+  }
+  .ingesta-form-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .ingesta-checks-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ingesta-split-row {
+    grid-template-columns: 1fr;
+  }
+}
