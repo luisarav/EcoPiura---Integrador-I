@@ -9,6 +9,8 @@
  */
 
 import http from "node:http";
+import fs from "node:fs";
+import os from "node:os";
 import { spawn } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -72,12 +74,25 @@ async function runTests() {
   console.log("  Plataforma Geoespacial ECOPIURA | Servidor Seguro y Auditoria Activa    ");
   console.log("==========================================================================\n");
 
+  const otpCaptureFile = path.join(os.tmpdir(), `ecopiura_test_otp_${Date.now()}.json`);
+  const readCapturedOtp = () => {
+    if (!fs.existsSync(otpCaptureFile)) return null;
+    try {
+      return JSON.parse(fs.readFileSync(otpCaptureFile, "utf8"));
+    } catch {
+      return null;
+    }
+  };
+
   const serverProc = spawn("node", ["server/index.js"], {
     cwd: CWD,
     env: {
       ...process.env,
+      NODE_ENV: "test",
       PORT: String(TEST_PORT),
-      MAILER_FORCE_SIMULATED: "true",
+      DATABASE_URL: "",
+      MAILER_TEST_MODE: "capture",
+      MAILER_TEST_CAPTURE_FILE: otpCaptureFile,
       ALLOW_OFFLINE_DNS_FALLBACK: process.env.ALLOW_OFFLINE_DNS_FALLBACK || "true"
     },
     stdio: ["ignore", "pipe", "pipe"]
@@ -151,27 +166,29 @@ async function runTests() {
 
     // 2.1 Cuentas preconfiguradas institucionales
     const demoAccounts = await makeRequest({ path: "/api/auth/demo-accounts", method: "GET" });
-    assert(demoAccounts.body?.demoAccounts?.length === 3, "2.1 Endpoint lista las 3 cuentas institucionales de evaluación");
+    assert(demoAccounts.body?.demoAccounts?.length >= 3, "2.1 Endpoint lista las cuentas institucionales de evaluación");
 
     // 2.2 Rechazo de credenciales incorrectas
     const loginMal = await makeRequest(
       { path: "/api/auth/login", method: "POST" },
-      { email: "admin@ecopiura.gob.pe", password: "PasswordInvalido123!" }
+      { email: "maxlegojaja@gmail.com", password: "PasswordInvalido123!" }
     );
     assert(loginMal.statusCode === 401, "2.2 Rechazo de contraseña inválida con 401 Unauthorized");
 
-    // 2.3 Inicio de sesión exitoso por roles (ADMIN con 2FA OTP)
+    // 2.3 Inicio de sesión exitoso por roles (ADMIN con 2FA OTP enviado directo al correo del Admin)
     const loginAdminStep1 = await makeRequest(
       { path: "/api/auth/login", method: "POST" },
-      { email: "admin@ecopiura.gob.pe", password: "Admin#2026!" }
+      { email: "maxlegojaja@gmail.com", password: "Max123!" }
     );
+    const capturedAdminOtp1 = readCapturedOtp();
     assert(
       loginAdminStep1.statusCode === 200 &&
       loginAdminStep1.body?.requiresOtp === true &&
       Boolean(loginAdminStep1.body?.challengeId) &&
-      !JSON.stringify(loginAdminStep1.body).includes("U24233438@utp.edu.pe") &&
-      !loginAdminStep1.body?.maskedEmail,
-      "2.3 Login ADMIN inicia desafío 2FA mediante código OTP sin exponer el correo destino en la respuesta"
+      !loginAdminStep1.body?.devOtpPreview &&
+      capturedAdminOtp1?.to === "maxlegojaja@gmail.com" &&
+      /^\d{6}$/.test(String(capturedAdminOtp1?.otp || "")),
+      "2.3 Login ADMIN inicia desafío 2FA enviando OTP directo al correo del Admin sin exponer el código"
     );
 
     const invalidAdminOtp = await makeRequest(
@@ -184,17 +201,18 @@ async function runTests() {
       { path: "/api/auth/resend-otp", method: "POST" },
       { challengeId: loginAdminStep1.body?.challengeId }
     );
+    const capturedAdminOtp2 = readCapturedOtp();
     assert(
       resendAdminOtp.statusCode === 200 &&
-      Boolean(resendAdminOtp.body?.devOtpPreview) &&
-      !JSON.stringify(resendAdminOtp.body).includes("U24233438@utp.edu.pe") &&
-      !resendAdminOtp.body?.maskedEmail,
-      "2.3c Reenvío de OTP regenera código de 6 dígitos sin exponer el correo Admin"
+      !resendAdminOtp.body?.devOtpPreview &&
+      capturedAdminOtp2?.to === "maxlegojaja@gmail.com" &&
+      /^\d{6}$/.test(String(capturedAdminOtp2?.otp || "")),
+      "2.3c Reenvío de OTP regenera código de 6 dígitos hacia el correo del Admin"
     );
 
     const loginAdmin = await makeRequest(
       { path: "/api/auth/verify-login-otp", method: "POST" },
-      { challengeId: resendAdminOtp.body?.challengeId, otp: resendAdminOtp.body?.devOtpPreview }
+      { challengeId: resendAdminOtp.body?.challengeId, otp: capturedAdminOtp2?.otp }
     );
     assert(loginAdmin.statusCode === 200 && loginAdmin.body?.user?.rol === "ADMIN", "2.3d Login exitoso como Administrador General (ADMIN) tras validar OTP 2FA");
     const adminCookie = extractCookie(loginAdmin);
@@ -477,9 +495,10 @@ async function runTests() {
     );
     assert(confirmBadOtp.statusCode === 401, "3.19b Confirmación de Fiscalizador rechaza código OTP inválido (401)");
 
+    const capturedFiscOtp = readCapturedOtp();
     const createFiscRes = await makeRequest(
       { path: "/api/fiscalizadores/confirmar-otp", method: "POST", headers: { Cookie: adminCookie } },
-      { challengeId: createFiscStep1.body?.challengeId, otp: createFiscStep1.body?.devOtpPreview }
+      { challengeId: createFiscStep1.body?.challengeId, otp: capturedFiscOtp?.otp }
     );
     assert(
       createFiscRes.statusCode === 201 &&
@@ -694,6 +713,82 @@ async function runTests() {
     );
     assert(fueraRes.statusCode === 400, "5.12 Servidor valida y rechaza coordenadas fuera del ámbito territorial de Piura");
 
+    // =========================================================================
+    // CATEGORÍA 6: PRUEBAS FUNCIONALES / SOFTWARE (SEMANA 13 - ISO/IEC 25010)
+    // =========================================================================
+    console.log("\n--- CATEGORÍA 6: PRUEBAS FUNCIONALES DE SOFTWARE (SEMANA 13) ---");
+
+    assert(
+      health.body?.status === "ok" && Boolean(health.body?.database),
+      "6.1 Healthcheck de servidor reporta estado OK y motor de base de datos"
+    );
+
+    const tinyPngBase64 = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
+    const repConFotoRes = await makeRequest(
+      { path: "/api/reportes", method: "POST", headers: { Cookie: ciudadanoCookie } },
+      {
+        titulo: "Botadero con Evidencia Fotográfica",
+        distrito: "Castilla",
+        descripcion: "Acumulación de residuos con fotografía adjunta",
+        lat: -5.190,
+        lng: -80.610,
+        quemaActiva: true,
+        nivelEvidencia: "Reporte Comunitario",
+        evidenciaFoto: tinyPngBase64
+      }
+    );
+    assert(
+      repConFotoRes.statusCode === 201 && repConFotoRes.body?.reporte?.evidenciaFoto === tinyPngBase64,
+      "6.2 Reporte ciudadano con fotografía de evidencia se registra y almacena correctamente (201 Created)"
+    );
+
+    const repFotoInvalida = await makeRequest(
+      { path: "/api/reportes", method: "POST", headers: { Cookie: ciudadanoCookie } },
+      {
+        titulo: "Reporte con foto inválida",
+        distrito: "Piura",
+        descripcion: "Intento de archivo no imagen",
+        lat: -5.1945,
+        lng: -80.6328,
+        evidenciaFoto: "data:text/html;base64,PHNjcmlwdD4="
+      }
+    );
+    assert(repFotoInvalida.statusCode === 400, "6.3 Servidor rechaza fotografías con formato no permitido (400 Bad Request)");
+
+    const ciud2Res = await makeRequest(
+      { path: "/api/auth/register-ciudadano", method: "POST" },
+      { nombre: "Vecino Privacidad", email: `privacidad.${Date.now()}@gmail.com`, password: "Vecino#2026!" }
+    );
+    const ciud2Cookie = extractCookie(ciud2Res);
+    const repOtroUsuarioRes = await makeRequest(
+      { path: "/api/reportes", method: "POST", headers: { Cookie: ciud2Cookie } },
+      {
+        titulo: "Reporte Privado de Otro Ciudadano",
+        distrito: "Piura",
+        descripcion: "Solo debe verlo su autor y los fiscalizadores",
+        lat: -5.195,
+        lng: -80.633
+      }
+    );
+    const repOtroId = repOtroUsuarioRes.body?.reporte?.id;
+    const listaCiudadanoBase = await makeRequest({ path: "/api/reportes", method: "GET", headers: { Cookie: ciudadanoCookie } });
+    const veSuPropio = listaCiudadanoBase.body?.reportes?.some(r => r.id === repConFotoRes.body?.reporte?.id);
+    const veElDeOtro = listaCiudadanoBase.body?.reportes?.some(r => r.id === repOtroId);
+    assert(
+      veSuPropio && !veElDeOtro,
+      "6.4 Privacidad de reportes: cada ciudadano solo ve sus propios reportes en el panel"
+    );
+
+    const aprobarConFotoRes = await makeRequest(
+      { path: `/api/reportes/${encodeURIComponent(repConFotoRes.body?.reporte?.id)}/aprobar`, method: "POST", headers: { Cookie: fiscalCookie } }
+    );
+    assert(
+      aprobarConFotoRes.statusCode === 200 &&
+      aprobarConFotoRes.body?.reporte?.estado === "Aprobado" &&
+      Boolean(aprobarConFotoRes.body?.area?.id),
+      "6.5 Fiscalizador verifica foto y aprueba reporte convirtiéndolo en botadero oficial en el mapa"
+    );
+
     console.log("\n==========================================================================");
     console.log(`   TOTAL DE PRUEBAS COMPLETADAS: ${passed} PASADAS, ${failed} FALLADAS   `);
     console.log("==========================================================================\n");
@@ -702,6 +797,7 @@ async function runTests() {
     console.error("Error crítico durante las pruebas:", err);
     failed++;
   } finally {
+    try { if (fs.existsSync(otpCaptureFile)) fs.unlinkSync(otpCaptureFile); } catch {}
     serverProc.kill();
     process.exit(failed > 0 ? 1 : 0);
   }

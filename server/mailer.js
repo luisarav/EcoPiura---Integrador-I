@@ -4,6 +4,7 @@
  */
 
 import "dotenv/config";
+import fs from "node:fs";
 import net from "node:net";
 import tls from "node:tls";
 import dns from "node:dns/promises";
@@ -603,6 +604,25 @@ export function getMailerStatus() {
  */
 export async function sendOtpEmail({ to, otp, purpose, recipientName = "" }) {
   const normalizedTo = String(to || "").trim().toLowerCase();
+
+  if (
+    process.env.NODE_ENV === "test" &&
+    process.env.MAILER_TEST_MODE === "capture" &&
+    process.env.MAILER_TEST_CAPTURE_FILE
+  ) {
+    fs.writeFileSync(
+      process.env.MAILER_TEST_CAPTURE_FILE,
+      JSON.stringify({ to: normalizedTo, otp, purpose, recipientName, ts: Date.now() }),
+      "utf8"
+    );
+    return {
+      ok: true,
+      deliveryMode: "test-capture",
+      messageId: `test_${Date.now()}`,
+      maskedEmail: maskEmail(normalizedTo)
+    };
+  }
+
   const apiKey = resolveResendApiKey(normalizedTo);
   const smtpConfig = resolveSmtpConfig();
   if (!apiKey && !smtpConfig) {
