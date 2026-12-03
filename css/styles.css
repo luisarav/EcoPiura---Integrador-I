@@ -1909,6 +1909,28 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  max-height: 225px;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
+}
+
+.alerts-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.alerts-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.alerts-list::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 999px;
+}
+
+.alerts-list::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
 }
 
 .alert-item {
