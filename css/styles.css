@@ -1647,6 +1647,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  align-self: start;
 }
 
 .dash-map-header {
@@ -1687,8 +1688,7 @@ body {
 .dash-map-viewport {
   position: relative;
   width: 100%;
-  flex: 1;
-  min-height: 380px;
+  height: 380px;
   border-radius: var(--radius-md);
   overflow: hidden;
   background: #0F172A;
@@ -4796,8 +4796,6 @@ body {
     grid-template-columns: 1fr;
   }
   .dash-map-viewport {
-    flex: none;
-    min-height: 0;
     height: 300px;
   }
   .dash-map-layers-floating {
