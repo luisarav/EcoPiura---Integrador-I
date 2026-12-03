@@ -1243,7 +1243,7 @@ function abrirModalDetalle(area) {
       <!-- Botones de Acción al Pie -->
       <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px; flex-wrap: wrap; gap: 10px; border-top: 1px solid #E2E8F0; padding-top: 14px;">
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button class="btn-secondary-action" onclick="window.imprimirFichaTecnicaActual(${area.id})" style="gap: 7px; padding: 10px 18px; font-size: 0.88rem; font-weight: 700;">
+          <button type="button" id="btn-modal-imprimir-ficha" class="btn-secondary-action" style="gap: 7px; padding: 10px 18px; font-size: 0.88rem; font-weight: 700;">
             ${ICONS.download}
             <span>Imprimir Ficha Oficial</span>
           </button>
@@ -1254,12 +1254,12 @@ function abrirModalDetalle(area) {
             </button>
           ` : ''}
         </div>
-        <div style="display: flex; gap: 10px;">
-          <button class="btn-card-route" onclick="window.abrirRutaDirectaDesdeModal(${area.id})" style="padding: 10px 22px; font-size: 0.90rem; font-weight: 800; background: #059669; color: #FFFFFF; border: none; border-radius: var(--radius-sm); cursor: pointer; display: flex; align-items: center; gap: 7px; box-shadow: 0 2px 6px rgba(5, 150, 105, 0.3);">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" id="btn-modal-trazar-ruta" class="btn-card-route" style="padding: 10px 22px; font-size: 0.90rem; font-weight: 800; background: #059669; color: #FFFFFF; border: none; border-radius: var(--radius-sm); cursor: pointer; display: flex; align-items: center; gap: 7px; box-shadow: 0 2px 6px rgba(5, 150, 105, 0.3);">
             ${ICONS.car}
             <span>Trazar Ruta por Carretera</span>
           </button>
-          <button class="btn-secondary-action" onclick="document.getElementById('modal-detalle-area').classList.remove('active')" style="padding: 10px 20px; font-size: 0.88rem; font-weight: 700;">
+          <button type="button" id="btn-modal-cerrar-detalle" class="btn-secondary-action" style="padding: 10px 20px; font-size: 0.88rem; font-weight: 700;">
             Cerrar
           </button>
         </div>
@@ -1267,9 +1267,22 @@ function abrirModalDetalle(area) {
     </div>
   `;
 
-  // Botón superior de cierre
+  // Botón superior e inferior de cierre
   body.querySelector("#btn-cerrar-modal-top")?.addEventListener("click", () => {
     modal.classList.remove("active");
+  });
+  body.querySelector("#btn-modal-cerrar-detalle")?.addEventListener("click", () => {
+    modal.classList.remove("active");
+  });
+
+  // Botón imprimir ficha técnica
+  body.querySelector("#btn-modal-imprimir-ficha")?.addEventListener("click", () => {
+    window.imprimirFichaTecnicaActual(area.id);
+  });
+
+  // Botón trazar ruta por carretera
+  body.querySelector("#btn-modal-trazar-ruta")?.addEventListener("click", () => {
+    window.abrirRutaDirectaDesdeModal(area.id);
   });
 
   // Botón de eliminar botadero (Exclusivo Admin)
@@ -2101,7 +2114,7 @@ async function eliminarBotadero(id) {
     mostrarToast("Acceso denegado: Solo el Administrador puede eliminar botaderos");
     return;
   }
-  const area = state.areas.find(a => a.id === Number(id));
+  const area = state.areas.find(a => String(a.id) === String(id));
   if (!area) return;
   if (!confirm(`¿Eliminar el botadero "${area.nombre}" (${area.codigoOefa}) de la plataforma? Esta acción quedará auditada.`)) {
     return;
@@ -3618,11 +3631,18 @@ function configurarModuloFiscalizadores() {
     const submitBtn = document.getElementById("btn-fisc-submit");
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.innerHTML = `<span>Enviando código OTP...</span>`;
+      submitBtn.innerHTML = `<span>Registrando...</span>`;
     }
 
     try {
       const res = await api.createFiscalizador({ nombre, especialidad, email, zonaAsignada, password });
+      if (res?.fiscalizador) {
+        state.fiscalizadores.unshift(res.fiscalizador);
+        renderizarTablaFiscalizadores();
+        cerrarModalFisc();
+        mostrarToast(`Fiscalizador "${res.fiscalizador.nombre}" registrado y activado`);
+        return;
+      }
       if (res?.requiresOtp && res.challengeId) {
         fiscOtpState = {
           challengeId: res.challengeId,
@@ -3661,7 +3681,7 @@ function configurarModuloFiscalizadores() {
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = `${ICONS.mail} <span>Enviar OTP y Registrar</span>`;
+        submitBtn.innerHTML = `${ICONS.plus} <span>Registrar Fiscalizador</span>`;
       }
     }
   });

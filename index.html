@@ -903,7 +903,7 @@
 
             <button type="submit" class="btn-reportar-top" style="width: 100%; justify-content: center; padding: 12px;">
               <span data-icon="plus"></span>
-              <span>+ Registrar Evidencia Georreferenciada</span>
+              <span>Registrar Evidencia Georreferenciada</span>
             </button>
           </form>
         </div>
@@ -916,22 +916,6 @@
           <div id="incidencias-cards-grid" class="reports-cards-grid"></div>
         </div>
 
-      </div>
-
-      <!-- Modal Visor de Fotografía de Evidencia -->
-      <div class="drawer-overlay" id="modal-foto-evidencia">
-        <div class="modal-box evidence-photo-modal-box">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px;">
-            <div>
-              <h3 id="modal-foto-titulo" style="margin: 0; font-size: 1rem; font-weight: 800; color: var(--text-primary);">Fotografía de Evidencia</h3>
-              <p id="modal-foto-subtitulo" style="margin: 2px 0 0 0; font-size: 0.78rem; color: var(--text-tertiary);"></p>
-            </div>
-            <button type="button" id="btn-cerrar-modal-foto" class="modal-close-btn" aria-label="Cerrar visor">&times;</button>
-          </div>
-          <div class="evidence-photo-modal-body">
-            <img id="modal-foto-img" src="" alt="Evidencia fotográfica ampliada">
-          </div>
-        </div>
       </div>
 
     </div>
@@ -951,7 +935,7 @@
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <button class="btn-reportar-top" id="btn-toggle-ingesta-modulo" style="padding: 8px 14px; font-size: 0.8rem;">
             <span data-icon="plus"></span>
-            <span>+ Agregar Nuevo Botadero</span>
+            <span>Agregar Nuevo Botadero</span>
           </button>
           <button class="btn-secondary-action" id="btn-exportar-csv">
             <span data-icon="download"></span>
@@ -1163,7 +1147,7 @@
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <button type="button" class="btn-reportar-top" id="btn-abrir-modal-fiscalizador" style="padding: 9px 16px; font-size: 0.84rem;">
             <span data-icon="plus"></span>
-            <span>+ Registrar Fiscalizador</span>
+            <span>Registrar Fiscalizador</span>
           </button>
         </div>
       </div>
@@ -1300,8 +1284,8 @@
           <div class="modal-actions-row" style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; flex-wrap: wrap;">
             <button type="button" id="btn-cancelar-fiscalizador" class="btn-secondary-action" style="padding: 9px 16px; font-size: 0.84rem;">Cancelar</button>
             <button type="submit" id="btn-fisc-submit" class="btn-reportar-top" style="padding: 9px 18px; font-size: 0.84rem;">
-              <span data-icon="mail"></span>
-              <span>Enviar OTP y Registrar</span>
+              <span data-icon="plus"></span>
+              <span>Registrar Fiscalizador</span>
             </button>
           </div>
         </form>
@@ -1344,7 +1328,21 @@
     </div>
   </div>
 
-  
+  <!-- MODAL 4: VISOR DE FOTOGRAFÍA DE EVIDENCIA -->
+  <div class="drawer-overlay" id="modal-foto-evidencia">
+    <div class="drawer-content-box evidence-photo-modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px;">
+        <div style="min-width: 0;">
+          <h3 id="modal-foto-titulo" style="margin: 0; font-size: 1rem; font-weight: 800; color: var(--text-primary); word-break: break-word;">Fotografía de Evidencia</h3>
+          <p id="modal-foto-subtitulo" style="margin: 2px 0 0 0; font-size: 0.78rem; color: var(--text-tertiary);"></p>
+        </div>
+        <button type="button" id="btn-cerrar-modal-foto" class="modal-close-btn" style="background: #F1F5F9; border: 1px solid #CBD5E1; color: #475569; width: 32px; height: 32px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;" aria-label="Cerrar visor">&times;</button>
+      </div>
+      <div class="evidence-photo-modal-body">
+        <img id="modal-foto-img" src="" alt="Evidencia fotográfica ampliada">
+      </div>
+    </div>
+  </div>
 
   <!-- Script Principal con Vite Modules -->
   <script type="module" src="./js/app.js"></script>

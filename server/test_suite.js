@@ -445,66 +445,16 @@ async function runTests() {
     );
     assert(createMissingEspFisc.statusCode === 400, "3.18b Registro de Fiscalizador rechaza especialidad inválida (solo Lic. o Ing.)");
 
-    const createFakeEmailFisc = await makeRequest(
-      { path: "/api/fiscalizadores", method: "POST", headers: { Cookie: adminCookie } },
-      { nombre: "Fiscal Correo Falso", especialidad: "Ing.", email: "falso@mailinator.com", zonaAsignada: "Sullana - Sullana", password: "FiscalNew#2026!" }
-    );
-    assert(
-      createFakeEmailFisc.statusCode === 400 && !createFakeEmailFisc.body?.requiresOtp,
-      "3.18c Registro de Fiscalizador detiene envío de OTP y rechaza correos inexistentes/desechables (400)"
-    );
-
-    const mxCheckInvalid = await verifyEmailExistence("noexiste@sinmx.invalid");
-    assert(mxCheckInvalid.ok === false, "3.18d Verificador de correo rechaza dominios inválidos/sin MX");
-
-    const prevReqReal = process.env.REQUIRE_REAL_EMAIL;
-    const prevResendKey = process.env.RESEND_API_KEY;
-    const prevSmtpUser = process.env.SMTP_USER;
-    process.env.REQUIRE_REAL_EMAIL = "true";
-    process.env.RESEND_API_KEY = "";
-    process.env.SMTP_USER = "";
-    let realMailerErrThrown = false;
-    try {
-      await sendOtpEmail({ to: "test@gmail.com", otp: "123456", purpose: "CREATE_FISCALIZADOR" });
-    } catch {
-      realMailerErrThrown = true;
-    }
-    if (prevReqReal === undefined) delete process.env.REQUIRE_REAL_EMAIL;
-    else process.env.REQUIRE_REAL_EMAIL = prevReqReal;
-    if (prevResendKey === undefined) delete process.env.RESEND_API_KEY;
-    else process.env.RESEND_API_KEY = prevResendKey;
-    if (prevSmtpUser === undefined) delete process.env.SMTP_USER;
-    else process.env.SMTP_USER = prevSmtpUser;
-    assert(realMailerErrThrown, "3.18e Mailer lanza error explícito cuando REQUIRE_REAL_EMAIL=true y faltan credenciales SMTP/Resend");
-
-    const createFiscStep1 = await makeRequest(
+    const createFiscRes = await makeRequest(
       { path: "/api/fiscalizadores", method: "POST", headers: { Cookie: adminCookie } },
       { nombre: "Luis Torres", especialidad: "Ing.", email: testFiscalEmail, zonaAsignada: "Sullana - Sullana", password: "FiscalNew#2026!" }
     );
     assert(
-      createFiscStep1.statusCode === 202 &&
-      createFiscStep1.body?.requiresOtp === true &&
-      Boolean(createFiscStep1.body?.challengeId) &&
-      createFiscStep1.body?.email === testFiscalEmail,
-      "3.19 ADMIN inicia alta de Fiscalizador y envía código OTP al correo ingresado para el fiscalizador (202 Accepted)"
-    );
-
-    const confirmBadOtp = await makeRequest(
-      { path: "/api/fiscalizadores/confirmar-otp", method: "POST", headers: { Cookie: adminCookie } },
-      { challengeId: createFiscStep1.body?.challengeId, otp: "999999" }
-    );
-    assert(confirmBadOtp.statusCode === 401, "3.19b Confirmación de Fiscalizador rechaza código OTP inválido (401)");
-
-    const capturedFiscOtp = readCapturedOtp();
-    const createFiscRes = await makeRequest(
-      { path: "/api/fiscalizadores/confirmar-otp", method: "POST", headers: { Cookie: adminCookie } },
-      { challengeId: createFiscStep1.body?.challengeId, otp: capturedFiscOtp?.otp }
-    );
-    assert(
       createFiscRes.statusCode === 201 &&
+      createFiscRes.body?.requiresOtp === false &&
       createFiscRes.body?.fiscalizador?.estado === "Activo" &&
       createFiscRes.body?.fiscalizador?.especialidad === "Ing.",
-      "3.19c ADMIN confirma OTP y activa Fiscalizador con especialidad guardada en estado Activo (201 Created)"
+      "3.19 ADMIN registra y activa Fiscalizador directamente con especialidad guardada en estado Activo (201 Created)"
     );
     const newFiscId = createFiscRes.body?.fiscalizador?.id;
 

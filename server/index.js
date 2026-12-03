@@ -775,7 +775,7 @@ const server = http.createServer(async (req, res) => {
       });
     }
 
-    // 11c. Iniciar Registro de Fiscalizador enviando OTP al correo (POST /api/fiscalizadores) - Exclusivo ADMIN
+    // 11c. Registrar Fiscalizador directamente (POST /api/fiscalizadores) - Exclusivo ADMIN
     if (pathname === "/api/fiscalizadores" && method === "POST") {
       const user = getUserFromRequest(req);
       if (!user) {
@@ -794,63 +794,13 @@ const server = http.createServer(async (req, res) => {
       const body = await parseJsonBody(req);
       try {
         const prepared = prepareFiscalizadorRegistration(body);
-        const emailCheck = await verifyEmailExistence(prepared.email);
-        if (!emailCheck.ok) {
-          logAudit(
-            "FISCALIZADOR_CORREO_INVALIDO",
-            user,
-            `Registro detenido: correo inválido o inexistente (${prepared.email})`,
-            ip
-          );
-          return sendJson(res, 400, {
-            ok: false,
-            error: emailCheck.error || "El correo ingresado no existe o no puede recibir mensajes."
-          });
-        }
-
-        const challenge = createOtpChallenge({
-          purpose: "CREATE_FISCALIZADOR",
-          email: prepared.email,
-          payload: prepared
+        const fiscalizador = commitFiscalizadorRegistration(prepared, user, ip);
+        return sendJson(res, 201, {
+          ok: true,
+          requiresOtp: false,
+          mensaje: "Fiscalizador registrado y activado correctamente.",
+          fiscalizador
         });
-
-        try {
-          const mailRes = await sendOtpEmail({
-            to: prepared.email,
-            otp: challenge.otp,
-            purpose: "CREATE_FISCALIZADOR",
-            recipientName: prepared.nombre
-          });
-          logAudit(
-            "FISCALIZADOR_OTP_ENVIADO",
-            user,
-            `Código OTP enviado a ${prepared.email} previo a activar cuenta de fiscalizador`,
-            ip
-          );
-
-          return sendJson(res, 202, {
-            ok: true,
-            requiresOtp: true,
-            challengeId: challenge.challengeId,
-            email: prepared.email,
-            maskedEmail: mailRes.maskedEmail,
-            expiresInSeconds: challenge.expiresInSeconds,
-            deliveryMode: mailRes.deliveryMode
-          });
-        } catch (mailErr) {
-          deleteOtpChallenge(challenge.challengeId);
-          logAudit(
-            "FISCALIZADOR_OTP_ERROR",
-            user,
-            `Error enviando OTP a ${prepared.email}: ${mailErr.message}`,
-            ip
-          );
-          const isRecipientError = String(mailErr.message || "").includes("no existe");
-          return sendJson(res, isRecipientError ? 400 : 502, {
-            ok: false,
-            error: mailErr.message || "No se pudo enviar el código OTP al correo ingresado."
-          });
-        }
       } catch (err) {
         return sendJson(res, 400, {
           ok: false,
