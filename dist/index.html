@@ -14,8 +14,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Estilos del Sistema de Diseño ECOPIURA -->
-  <script type="module" crossorigin src="/assets/index-CtRl7bzm.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-CHHqsX2F.css">
+  <script type="module" crossorigin src="/assets/index-D2qzy4fi.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CyS5CmBh.css">
 </head>
 <body>
 
@@ -28,10 +28,7 @@
       <div class="auth-split-form-col">
         <div class="auth-gate-brand">
           <img src="/assets/logo-CPiAt8Ya.png" alt="Logo ECOPIURA" class="auth-gate-logo">
-          <div>
-            <h1 class="auth-gate-title">ECO<span>PIURA</span></h1>
-            <p class="auth-gate-subtitle">Monitoreo Ambiental &amp; Gestión Territorial</p>
-          </div>
+          <h1 class="auth-gate-title">ECO<span>PIURA</span></h1>
         </div>
 
         <!-- Selector de flujo: Iniciar Sesión vs Registro Ciudadano -->
@@ -44,7 +41,6 @@
         <div id="gate-view-login">
           <div class="auth-welcome-head">
             <h2>Ingresa a tu cuenta</h2>
-            <p>El sistema detecta automáticamente tu rol (Ciudadano, Fiscalizador o Admin).</p>
           </div>
 
           <form id="form-gate-login" class="auth-gate-form">
@@ -155,50 +151,41 @@
 
         <div class="auth-security-footnote">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <span>Conexión cifrada &middot; 2FA &middot; Cookies HttpOnly</span>
+          <span>Conexión cifrada</span>
         </div>
       </div>
 
-      <!-- COLUMNA DERECHA: PANEL VISUAL ECOPIURA -->
+      <!-- COLUMNA DERECHA: PANEL TOPOGRÁFICO ECOPIURA -->
       <div class="auth-split-visual-col" aria-hidden="true">
-        <div class="auth-visual-orb auth-visual-orb-1"></div>
-        <div class="auth-visual-orb auth-visual-orb-2"></div>
-
-        <div class="auth-visual-content">
-          <div class="auth-visual-badge-top">OEFA &middot; MINAM &middot; Región Piura</div>
-
-          <div class="auth-visual-illustration">
-            <svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="auth-hero-svg">
-              <circle cx="130" cy="110" r="88" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-dasharray="5 5"/>
-              <circle cx="130" cy="110" r="60" fill="rgba(255,255,255,0.16)"/>
-              <!-- Escudo / Mapa EcoPiura -->
-              <path d="M130 48L178 68V110C178 142 157.5 169.5 130 178C102.5 169.5 82 142 82 110V68L130 48Z" fill="rgba(255,255,255,0.95)"/>
-              <!-- Pin geoespacial -->
-              <path d="M130 78C116.7 78 106 88.7 106 102C106 119.5 130 146 130 146C130 146 154 119.5 154 102C154 88.7 143.3 78 130 78Z" fill="#059669"/>
-              <circle cx="130" cy="102" r="9" fill="#FFFFFF"/>
-              <!-- Hoja ecológica -->
-              <path d="M174 142C189 142 200 131 200 116C185 116 174 127 174 142Z" fill="#34D399"/>
-              <path d="M60 95C73 95 83 85 83 72C70 72 60 82 60 95Z" fill="#60A5FA"/>
-            </svg>
-
-            <div class="auth-float-chip auth-float-chip-1">
-              <span class="chip-dot chip-dot-green"></span>
-              <span>107+ Áreas Monitoreadas</span>
-            </div>
-            <div class="auth-float-chip auth-float-chip-2">
-              <span class="chip-dot chip-dot-blue"></span>
-              <span>Rutas Óptimas AHP</span>
-            </div>
-            <div class="auth-float-chip auth-float-chip-3">
-              <span class="chip-dot chip-dot-amber"></span>
-              <span>Evidencia Fotográfica</span>
-            </div>
-          </div>
-
-          <div class="auth-visual-copy">
-            <h3>Vigilancia Ambiental Inteligente</h3>
-            <p>Georreferenciación de botaderos, priorización multicriterio y reportes ciudadanos verificados para toda la región Piura.</p>
-          </div>
+        <svg class="auth-topo-bg" viewBox="0 0 480 560" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="ecoBgGrad" x1="0" y1="0" x2="480" y2="560" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#064E3B"/>
+              <stop offset="55%" stop-color="#047857"/>
+              <stop offset="100%" stop-color="#0F172A"/>
+            </linearGradient>
+          </defs>
+          <rect width="480" height="560" fill="url(#ecoBgGrad)"/>
+          <!-- Líneas topográficas suaves -->
+          <path d="M-40 120C60 95 145 165 255 130C350 100 420 40 520 75" stroke="rgba(255,255,255,0.10)" stroke-width="1.5"/>
+          <path d="M-40 170C80 140 160 220 275 180C375 145 435 90 520 125" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+          <path d="M-40 230C95 195 185 275 305 235C405 200 450 150 520 180" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+          <path d="M-40 300C110 265 205 340 330 295C425 260 465 215 520 245" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+          <path d="M-40 375C120 340 220 410 345 365C435 330 475 290 520 315" stroke="rgba(255,255,255,0.06)" stroke-width="1.5"/>
+          <!-- Curva sutil Río Piura -->
+          <path d="M360 -20C325 85 375 170 305 255C235 340 265 445 185 580" stroke="rgba(52,211,153,0.28)" stroke-width="18" stroke-linecap="round"/>
+          <path d="M360 -20C325 85 375 170 305 255C235 340 265 445 185 580" stroke="rgba(167,243,208,0.45)" stroke-width="2" stroke-linecap="round"/>
+          <!-- Puntos de monitoreo limpios -->
+          <circle cx="305" cy="255" r="7" fill="#34D399"/>
+          <circle cx="305" cy="255" r="18" stroke="rgba(52,211,153,0.45)" stroke-width="1.5"/>
+          <circle cx="195" cy="185" r="5" fill="#6EE7B7"/>
+          <circle cx="245" cy="345" r="5" fill="#6EE7B7"/>
+          <circle cx="370" cy="135" r="4" fill="#A7F3D0"/>
+        </svg>
+        <div class="auth-split-hero-overlay"></div>
+        <div class="auth-visual-caption">
+          <h3>Por un Piura más limpio</h3>
+          <p>Reportes ciudadanos, rutas de atención y monitoreo ambiental en tiempo real.</p>
         </div>
       </div>
     </div>
@@ -1416,8 +1403,8 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5v.01"/><path d="M16 15.5v.01"/><path d="M12 12v.01"/><path d="M11 17v.01"/><path d="M7 14v.01"/></svg>
       </div>
       <div class="cookie-banner-text">
-        <strong>Uso de cookies esenciales de seguridad</strong>
-        <p>EcoPiura utiliza una cookie técnica de sesión (<code>HttpOnly</code> y <code>SameSite=Strict</code>) únicamente para mantener tu acceso autenticado y proteger tu cuenta. No usamos cookies publicitarias ni de rastreo.</p>
+        <strong>Uso de cookies</strong>
+        <p>Utilizamos cookies esenciales para mantener tu sesión iniciada de forma segura y mejorar tu experiencia en la plataforma.</p>
       </div>
     </div>
     <button type="button" id="btn-accept-cookies" class="cookie-banner-btn">Entendido</button>
