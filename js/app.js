@@ -245,6 +245,17 @@ function aplicarPermisosRBAC() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  // Aviso de uso de cookies esenciales de sesión
+  const cookieBanner = document.getElementById("cookie-consent-banner");
+  const btnAcceptCookies = document.getElementById("btn-accept-cookies");
+  if (cookieBanner && localStorage.getItem("ECOPIURA_COOKIES_ACCEPTED") !== "1") {
+    cookieBanner.style.display = "flex";
+  }
+  btnAcceptCookies?.addEventListener("click", () => {
+    localStorage.setItem("ECOPIURA_COOKIES_ACCEPTED", "1");
+    if (cookieBanner) cookieBanner.style.display = "none";
+  });
+
   // Configurar Módulo de Autenticación, Roles y Seguridad
   configurarModuloAuth();
 
