@@ -2994,8 +2994,10 @@ async function sincronizarConServidor() {
     mostrarLoginGate();
   }
 
-  // 2. Obtener áreas y reportes según sesión actual
-  await recargarDatosDesdeServidor();
+  // 2. Obtener áreas y reportes solo si existe sesión autenticada
+  if (state.user) {
+    await recargarDatosDesdeServidor();
+  }
 }
 
 function abrirModalAuth() {

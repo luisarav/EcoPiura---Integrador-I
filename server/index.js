@@ -32,7 +32,7 @@ import {
   buildLogoutCookie,
   setUserLookup
 } from "./auth.js";
-import { sendOtpEmail, verifyEmailExistence, getMailerStatus } from "./mailer.js";
+import { sendOtpEmail, verifyEmailExistence, getMailerStatus, maskEmail } from "./mailer.js";
 import {
   initStore,
   getAreas,
@@ -137,6 +137,23 @@ function parseJsonBody(req, maxBytes = 1048576) {
 
     req.on("error", err => reject(err));
   });
+}
+
+// Rate limit ligero por IP para endpoints públicos sensibles (registro / reenvío OTP)
+const endpointRateMap = new Map();
+function checkEndpointRateLimit(key, maxRequests = 12, windowMs = 60_000) {
+  const now = Date.now();
+  const entry = endpointRateMap.get(key);
+  if (!entry || entry.resetAt <= now) {
+    endpointRateMap.set(key, { count: 1, resetAt: now + windowMs });
+    return { allowed: true };
+  }
+  entry.count += 1;
+  if (entry.count > maxRequests) {
+    const retryAfter = Math.ceil((entry.resetAt - now) / 1000);
+    return { allowed: false, retryAfter };
+  }
+  return { allowed: true };
 }
 
 /**
@@ -272,10 +289,10 @@ const server = http.createServer(async (req, res) => {
       });
     }
 
-    // 2. Información de cuentas del sistema (sin exponer contraseñas ni códigos)
+    // 2. Información de cuentas del sistema (correos enmascarados para no exponer cuentas reales)
     if (pathname === "/api/auth/demo-accounts" && method === "GET") {
       const demoList = USUARIOS.map(u => ({
-        email: u.email,
+        email: maskEmail(u.email),
         nombre: u.nombre,
         cargo: u.cargo,
         rol: u.rol
@@ -416,6 +433,13 @@ const server = http.createServer(async (req, res) => {
 
     // 3c. Reenviar código OTP (POST /api/auth/resend-otp)
     if (pathname === "/api/auth/resend-otp" && method === "POST") {
+      const rateCheck = checkEndpointRateLimit(`resend_${ip}`, 10, 60_000);
+      if (!rateCheck.allowed) {
+        return sendJson(res, 429, {
+          ok: false,
+          error: `Demasiadas solicitudes de reenvío. Intenta en ${rateCheck.retryAfter} segundos.`
+        });
+      }
       const body = await parseJsonBody(req);
       const { challengeId } = body;
       const regenerated = regenerateOtpChallenge(challengeId);
@@ -457,6 +481,13 @@ const server = http.createServer(async (req, res) => {
 
     // 3d. Registro rápido de Ciudadano desde Login (POST /api/auth/register-ciudadano)
     if (pathname === "/api/auth/register-ciudadano" && method === "POST") {
+      const rateCheck = checkEndpointRateLimit(`reg_${ip}`, 10, 60_000);
+      if (!rateCheck.allowed) {
+        return sendJson(res, 429, {
+          ok: false,
+          error: `Demasiados intentos de registro. Intenta nuevamente en ${rateCheck.retryAfter} segundos.`
+        });
+      }
       const body = await parseJsonBody(req);
       try {
         const prepared = prepareCiudadanoRegistration(body);
@@ -530,8 +561,15 @@ const server = http.createServer(async (req, res) => {
       });
     }
 
-    // 6. Obtener Áreas Degradadas (GET /api/areas) - Público / Todos
+    // 6. Obtener Áreas Degradadas (GET /api/areas) - Requiere sesión activa
     if (pathname === "/api/areas" && method === "GET") {
+      const user = getUserFromRequest(req);
+      if (!user) {
+        return sendJson(res, 401, {
+          ok: false,
+          error: "Debes iniciar sesión para consultar las áreas degradadas."
+        });
+      }
       const areas = getAreas();
       return sendJson(res, 200, {
         total: areas.length,
@@ -625,9 +663,15 @@ const server = http.createServer(async (req, res) => {
       });
     }
 
-    // 9. Registrar Reporte Ciudadano (POST /api/reportes) - Ciudadano / Cualquier usuario
+    // 9. Registrar Reporte Ciudadano (POST /api/reportes) - Requiere usuario autenticado
     if (pathname === "/api/reportes" && method === "POST") {
       const user = getUserFromRequest(req);
+      if (!user) {
+        return sendJson(res, 401, {
+          ok: false,
+          error: "Debes iniciar sesión para registrar un reporte ciudadano."
+        });
+      }
       const body = await parseJsonBody(req, 3 * 1024 * 1024);
 
       try {

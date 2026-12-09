@@ -164,9 +164,14 @@ async function runTests() {
     // =========================================================================
     console.log("\n--- CATEGORÍA 2: PRUEBAS DE AUTENTICACIÓN ---");
 
-    // 2.1 Cuentas preconfiguradas institucionales
+    // 2.1 Cuentas preconfiguradas institucionales (correos enmascarados)
     const demoAccounts = await makeRequest({ path: "/api/auth/demo-accounts", method: "GET" });
-    assert(demoAccounts.body?.demoAccounts?.length >= 3, "2.1 Endpoint lista las cuentas institucionales de evaluación");
+    assert(
+      demoAccounts.body?.demoAccounts?.length >= 3 &&
+      !JSON.stringify(demoAccounts.body).includes("maxlegojaja@gmail.com") &&
+      !JSON.stringify(demoAccounts.body).includes("luisaravenna06@gmail.com"),
+      "2.1 Endpoint lista cuentas institucionales sin exponer correos reales de administradores"
+    );
 
     // 2.2 Rechazo de credenciales incorrectas
     const loginMal = await makeRequest(
@@ -339,8 +344,17 @@ async function runTests() {
       quemaActiva: true,
       nivelEvidencia: "Reporte Comunitario"
     };
-    const repRes = await makeRequest({ path: "/api/reportes", method: "POST" }, reporteCiudadano);
-    assert(repRes.statusCode === 201, "3.4 Cualquier ciudadano puede registrar denuncias de campo (201 Created)");
+    const areasAnon = await makeRequest({ path: "/api/areas", method: "GET" });
+    assert(areasAnon.statusCode === 401, "3.1b Consulta de áreas sin autenticar es bloqueada con 401 Unauthorized");
+
+    const repAnon = await makeRequest({ path: "/api/reportes", method: "POST" }, reporteCiudadano);
+    assert(repAnon.statusCode === 401, "3.4a Registro de reporte sin autenticar es bloqueado con 401 Unauthorized");
+
+    const repRes = await makeRequest(
+      { path: "/api/reportes", method: "POST", headers: { Cookie: ciudadanoCookie } },
+      reporteCiudadano
+    );
+    assert(repRes.statusCode === 201, "3.4 Ciudadano autenticado puede registrar denuncias de campo (201 Created)");
     const reporteId = repRes.body?.reporte?.id;
 
     // 3.3 Moderación de estados: Prohibida a ciudadanos, autorizada a Fiscalizador
@@ -609,7 +623,10 @@ async function runTests() {
       quemaActiva: false,
       nivelEvidencia: "Reporte Comunitario"
     };
-    const sqliRes = await makeRequest({ path: "/api/reportes", method: "POST" }, sqliReporte);
+    const sqliRes = await makeRequest(
+      { path: "/api/reportes", method: "POST", headers: { Cookie: ciudadanoCookie } },
+      sqliReporte
+    );
     assert(sqliRes.statusCode === 201, "4.1 Payloads de inyección SQL son neutralizados y tratados estrictamente como texto plano");
     assert(sqliRes.body?.reporte?.titulo.includes("DROP TABLE") && !sqliRes.body?.reporte?.titulo.includes("\x00"), "4.2 Caracteres de control son sanitizados sin ejecuciones anómalas");
 
