@@ -19,172 +19,121 @@
 <body>
 
   <!-- ========================================================================
-       PORTAL DE ACCESO MODERNO SPLIT-SCREEN (LOGIN / REGISTRO CIUDADANO / OTP 2FA)
+       PORTAL DE ACCESO MINIMALISTA (LOGIN / REGISTRO CIUDADANO / OTP 2FA)
        ======================================================================== -->
   <div id="app-auth-gate" class="auth-gate-container">
-    <div class="auth-gate-card auth-gate-split">
-      <!-- COLUMNA IZQUIERDA: FORMULARIO -->
-      <div class="auth-split-form-col">
-        <div class="auth-gate-brand">
-          <img src="./assets/logo.png" alt="Logo ECOPIURA" class="auth-gate-logo">
-          <h1 class="auth-gate-title">ECO<span>PIURA</span></h1>
-        </div>
+    <div class="auth-gate-card auth-gate-minimal">
+      <div class="auth-gate-brand">
+        <img src="./assets/logo.png" alt="Logo ECOPIURA" class="auth-gate-logo">
+        <h1 class="auth-gate-title">ECO<span>PIURA</span></h1>
+      </div>
 
-        <!-- Selector de flujo: Iniciar Sesión vs Registro Ciudadano -->
-        <div class="auth-mode-tabs" id="auth-mode-tabs">
-          <button type="button" class="auth-mode-tab active" data-auth-mode="login">Iniciar Sesión</button>
-          <button type="button" class="auth-mode-tab" data-auth-mode="register">Registro Ciudadano</button>
-        </div>
+      <!-- Selector de flujo: Iniciar Sesión vs Registro Ciudadano -->
+      <div class="auth-mode-tabs" id="auth-mode-tabs">
+        <button type="button" class="auth-mode-tab active" data-auth-mode="login">Iniciar Sesión</button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="register">Registro Ciudadano</button>
+      </div>
 
-        <!-- FLUJO 1: INICIO DE SESIÓN -->
-        <div id="gate-view-login">
-          <div class="auth-welcome-head">
-            <h2>Ingresa a tu cuenta</h2>
+      <!-- FLUJO 1: INICIO DE SESIÓN MINIMALISTA -->
+      <div id="gate-view-login">
+        <form id="form-gate-login" class="auth-gate-form">
+          <div class="filter-item">
+            <label class="filter-label" for="gate-input-email">Correo electrónico</label>
+            <input type="email" id="gate-input-email" class="custom-select" placeholder="tu.correo@ejemplo.com" required>
           </div>
 
-          <form id="form-gate-login" class="auth-gate-form">
-            <div class="filter-item">
-              <label class="filter-label" for="gate-input-email">Correo electrónico</label>
-              <input type="email" id="gate-input-email" class="custom-select" placeholder="tu.correo@ejemplo.com" required>
+          <div class="filter-item">
+            <label class="filter-label" for="gate-input-pass">Contraseña</label>
+            <div class="password-input-wrap">
+              <input type="password" id="gate-input-pass" class="custom-select" placeholder="••••••••" required>
+              <button type="button" id="btn-toggle-gate-pass" class="password-toggle-btn" title="Mostrar u ocultar contraseña" aria-label="Mostrar contraseña">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
             </div>
-
-            <div class="filter-item">
-              <label class="filter-label" for="gate-input-pass">Contraseña</label>
-              <div class="password-input-wrap">
-                <input type="password" id="gate-input-pass" class="custom-select" placeholder="••••••••" required>
-                <button type="button" id="btn-toggle-gate-pass" class="password-toggle-btn" title="Mostrar u ocultar contraseña" aria-label="Mostrar contraseña">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                </button>
-              </div>
-            </div>
-
-            <div id="gate-login-alert" class="gate-login-alert" style="display: none;"></div>
-
-            <button type="submit" id="btn-gate-submit" class="btn-reportar-top auth-gate-submit-btn">
-              <span>Ingresar al Sistema</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </button>
-          </form>
-
-          <div class="auth-minimal-switch" id="gate-login-register-switch">
-            <span>¿Eres ciudadano y no tienes cuenta?</span>
-            <button type="button" id="btn-go-register-ciudadano" class="auth-link-btn">Regístrate aquí</button>
-          </div>
-        </div>
-
-        <!-- FLUJO 2: REGISTRO RÁPIDO DE CIUDADANO -->
-        <div id="gate-view-register" style="display: none;">
-          <div class="auth-welcome-head">
-            <h2>Crea tu cuenta ciudadana</h2>
-            <p>Reporta puntos críticos con fotografía y haz seguimiento en tiempo real.</p>
           </div>
 
-          <form id="form-gate-register" class="auth-gate-form">
-            <div class="filter-item">
-              <label class="filter-label" for="reg-input-nombre">Nombre completo</label>
-              <input type="text" id="reg-input-nombre" class="custom-select" minlength="3" maxlength="100" placeholder="Ej. María Fernanda López" required>
-            </div>
+          <div id="gate-login-alert" class="gate-login-alert" style="display: none;"></div>
 
-            <div class="filter-item">
-              <label class="filter-label" for="reg-input-email">Correo electrónico</label>
-              <input type="email" id="reg-input-email" class="custom-select" placeholder="tu.correo@ejemplo.com" required>
-            </div>
+          <button type="submit" id="btn-gate-submit" class="btn-reportar-top auth-gate-submit-btn">
+            <span>Ingresar</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </form>
 
-            <div class="filter-item">
-              <label class="filter-label" for="reg-input-pass">Contraseña</label>
-              <input type="password" id="reg-input-pass" class="custom-select" placeholder="Mínimo 8 caracteres, mayúscula, número y símbolo" required>
-              <div class="password-policy-indicators" id="reg-pass-policy">
-                <span class="policy-chip" data-policy="length">&ge; 8 caracteres</span>
-                <span class="policy-chip" data-policy="upper">Mayúscula</span>
-                <span class="policy-chip" data-policy="number">Número</span>
-                <span class="policy-chip" data-policy="symbol">Símbolo</span>
-              </div>
-            </div>
-
-            <div id="gate-register-alert" class="gate-login-alert" style="display: none;"></div>
-
-            <button type="submit" id="btn-gate-register-submit" class="btn-reportar-top auth-gate-submit-btn">
-              <span>Crear cuenta de Ciudadano</span>
-            </button>
-          </form>
-
-          <div class="auth-minimal-switch">
-            <span>¿Ya tienes una cuenta?</span>
-            <button type="button" id="btn-back-to-login" class="auth-link-btn">Iniciar sesión</button>
-          </div>
-        </div>
-
-        <!-- FLUJO 3: VERIFICACIÓN OTP 2FA (OBLIGATORIA PARA ADMIN) -->
-        <div id="gate-view-otp" style="display: none;">
-          <div class="otp-header-box">
-            <div class="otp-icon-circle">
-              <span data-icon="mail"></span>
-            </div>
-            <h2 class="otp-title">Verificación en 2 pasos</h2>
-            <p class="otp-subtitle" id="gate-otp-subtitle">Ingresa el código de 6 dígitos enviado al correo electrónico.</p>
-            <span class="otp-timer-pill" id="gate-otp-timer">Expira en 05:00</span>
-          </div>
-
-          <form id="form-gate-otp" class="auth-gate-form">
-            <div class="otp-digits-row" id="gate-otp-digits" role="group" aria-label="Código OTP de 6 dígitos">
-              <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" autocomplete="one-time-code" aria-label="Dígito 1">
-              <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Dígito 2">
-              <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Dígito 3">
-              <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Dígito 4">
-              <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Dígito 5">
-              <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Dígito 6">
-            </div>
-
-            <div id="gate-otp-alert" class="gate-login-alert" style="display: none;"></div>
-
-            <button type="submit" id="btn-gate-otp-submit" class="btn-reportar-top auth-gate-submit-btn">
-              <span>Verificar código e ingresar</span>
-            </button>
-          </form>
-
-          <div class="otp-footer-actions">
-            <button type="button" id="btn-gate-otp-back" class="auth-link-btn">&larr; Volver</button>
-            <button type="button" id="btn-gate-otp-resend" class="auth-link-btn">Reenviar código</button>
-          </div>
-        </div>
-
-        <div class="auth-security-footnote">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <span>Conexión cifrada</span>
+        <div class="auth-minimal-switch" id="gate-login-register-switch">
+          <span>¿Eres ciudadano y no tienes cuenta?</span>
+          <button type="button" id="btn-go-register-ciudadano" class="auth-link-btn">Regístrate aquí</button>
         </div>
       </div>
 
-      <!-- COLUMNA DERECHA: PANEL TOPOGRÁFICO ECOPIURA -->
-      <div class="auth-split-visual-col" aria-hidden="true">
-        <svg class="auth-topo-bg" viewBox="0 0 480 560" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="ecoBgGrad" x1="0" y1="0" x2="480" y2="560" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#064E3B"/>
-              <stop offset="55%" stop-color="#047857"/>
-              <stop offset="100%" stop-color="#0F172A"/>
-            </linearGradient>
-          </defs>
-          <rect width="480" height="560" fill="url(#ecoBgGrad)"/>
-          <!-- Líneas topográficas suaves -->
-          <path d="M-40 120C60 95 145 165 255 130C350 100 420 40 520 75" stroke="rgba(255,255,255,0.10)" stroke-width="1.5"/>
-          <path d="M-40 170C80 140 160 220 275 180C375 145 435 90 520 125" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
-          <path d="M-40 230C95 195 185 275 305 235C405 200 450 150 520 180" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
-          <path d="M-40 300C110 265 205 340 330 295C425 260 465 215 520 245" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
-          <path d="M-40 375C120 340 220 410 345 365C435 330 475 290 520 315" stroke="rgba(255,255,255,0.06)" stroke-width="1.5"/>
-          <!-- Curva sutil Río Piura -->
-          <path d="M360 -20C325 85 375 170 305 255C235 340 265 445 185 580" stroke="rgba(52,211,153,0.28)" stroke-width="18" stroke-linecap="round"/>
-          <path d="M360 -20C325 85 375 170 305 255C235 340 265 445 185 580" stroke="rgba(167,243,208,0.45)" stroke-width="2" stroke-linecap="round"/>
-          <!-- Puntos de monitoreo limpios -->
-          <circle cx="305" cy="255" r="7" fill="#34D399"/>
-          <circle cx="305" cy="255" r="18" stroke="rgba(52,211,153,0.45)" stroke-width="1.5"/>
-          <circle cx="195" cy="185" r="5" fill="#6EE7B7"/>
-          <circle cx="245" cy="345" r="5" fill="#6EE7B7"/>
-          <circle cx="370" cy="135" r="4" fill="#A7F3D0"/>
-        </svg>
-        <div class="auth-split-hero-overlay"></div>
-        <div class="auth-visual-caption">
-          <h3>Por un Piura más limpio</h3>
-          <p>Reportes ciudadanos, rutas de atención y monitoreo ambiental en tiempo real.</p>
+      <!-- FLUJO 2: REGISTRO RÁPIDO DE CIUDADANO -->
+      <div id="gate-view-register" style="display: none;">
+        <form id="form-gate-register" class="auth-gate-form">
+          <div class="filter-item">
+            <label class="filter-label" for="reg-input-nombre">Nombre completo</label>
+            <input type="text" id="reg-input-nombre" class="custom-select" minlength="3" maxlength="100" placeholder="Ej. María Fernanda López" required>
+          </div>
+
+          <div class="filter-item">
+            <label class="filter-label" for="reg-input-email">Correo electrónico</label>
+            <input type="email" id="reg-input-email" class="custom-select" placeholder="tu.correo@ejemplo.com" required>
+          </div>
+
+          <div class="filter-item">
+            <label class="filter-label" for="reg-input-pass">Contraseña</label>
+            <input type="password" id="reg-input-pass" class="custom-select" placeholder="Mínimo 8 caracteres, mayúscula, número y símbolo" required>
+            <div class="password-policy-indicators" id="reg-pass-policy">
+              <span class="policy-chip" data-policy="length">&ge; 8 caracteres</span>
+              <span class="policy-chip" data-policy="upper">Mayúscula</span>
+              <span class="policy-chip" data-policy="number">Número</span>
+              <span class="policy-chip" data-policy="symbol">Símbolo</span>
+            </div>
+          </div>
+
+          <div id="gate-register-alert" class="gate-login-alert" style="display: none;"></div>
+
+          <button type="submit" id="btn-gate-register-submit" class="btn-reportar-top auth-gate-submit-btn">
+            <span>Crear cuenta de Ciudadano</span>
+          </button>
+        </form>
+
+        <div class="auth-minimal-switch">
+          <span>¿Ya tienes una cuenta?</span>
+          <button type="button" id="btn-back-to-login" class="auth-link-btn">Iniciar sesión</button>
+        </div>
+      </div>
+
+      <!-- FLUJO 3: VERIFICACIÓN OTP 2FA (OBLIGATORIA PARA ADMIN) -->
+      <div id="gate-view-otp" style="display: none;">
+        <div class="otp-header-box">
+          <div class="otp-icon-circle">
+            <span data-icon="mail"></span>
+          </div>
+          <h2 class="otp-title">Verificación en 2 pasos</h2>
+          <p class="otp-subtitle" id="gate-otp-subtitle">Ingresa el código de 6 dígitos enviado al correo electrónico.</p>
+          <span class="otp-timer-pill" id="gate-otp-timer">Expira en 05:00</span>
+        </div>
+
+        <form id="form-gate-otp" class="auth-gate-form">
+          <div class="otp-digits-row" id="gate-otp-digits" role="group" aria-label="Código OTP de 6 dígitos">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" autocomplete="one-time-code" aria-label="Dígito 1">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Dígito 2">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Dígito 3">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Dígito 4">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Dígito 5">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Dígito 6">
+          </div>
+
+          <div id="gate-otp-alert" class="gate-login-alert" style="display: none;"></div>
+
+          <button type="submit" id="btn-gate-otp-submit" class="btn-reportar-top auth-gate-submit-btn">
+            <span>Verificar código e ingresar</span>
+          </button>
+        </form>
+
+        <div class="otp-footer-actions">
+          <button type="button" id="btn-gate-otp-back" class="auth-link-btn">&larr; Volver</button>
+          <button type="button" id="btn-gate-otp-resend" class="auth-link-btn">Reenviar código</button>
         </div>
       </div>
     </div>
