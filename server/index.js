@@ -491,7 +491,8 @@ const server = http.createServer(async (req, res) => {
       const body = await parseJsonBody(req);
       try {
         const prepared = prepareCiudadanoRegistration(body);
-        const emailCheck = await verifyEmailExistence(prepared.email);
+        const isTestCapture = process.env.NODE_ENV === "test" && process.env.MAILER_TEST_MODE === "capture";
+        const emailCheck = await verifyEmailExistence(prepared.email, { skipSmtpProbe: isTestCapture });
         if (!emailCheck.ok) {
           return sendJson(res, 400, {
             ok: false,
