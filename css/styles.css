@@ -5731,3 +5731,20 @@ body {
   color: var(--text-primary) !important;
   border-color: var(--border-medium) !important;
 }
+
+/* Modo Oscuro: Filas de tablas (Fiscalizadores / Ranking AHP) */
+[data-theme="dark"] .table-responsive,
+[data-theme="dark"] .ahp-ranking-table,
+[data-theme="dark"] .ahp-ranking-table tbody,
+[data-theme="dark"] .ahp-ranking-table tbody tr {
+  background-color: var(--bg-card) !important;
+}
+
+[data-theme="dark"] .ahp-ranking-table tbody tr:hover {
+  background-color: var(--bg-hover) !important;
+}
+
+[data-theme="dark"] .ahp-ranking-table tbody td {
+  color: var(--text-primary) !important;
+  border-bottom-color: var(--border-medium) !important;
+}
