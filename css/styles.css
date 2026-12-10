@@ -5313,3 +5313,186 @@ body {
     text-align: center;
   }
 }
+
+/* ==========================================================================
+   BOTÓN DE MODO OSCURO Y TEMA OSCURO COMPLETO ([data-theme="dark"])
+   ========================================================================== */
+.btn-theme-toggle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  flex-shrink: 0;
+}
+
+.btn-theme-toggle:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  border-color: var(--border-dark);
+}
+
+.btn-theme-toggle-gate {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 4000;
+  box-shadow: var(--shadow-card);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-app: #0B1120;
+  --bg-card: #111827;
+  --bg-subtle: #1E293B;
+  --bg-hover: #1E293B;
+
+  --border-light: rgba(51, 65, 85, 0.8);
+  --border-medium: #334155;
+  --border-dark: #475569;
+
+  --text-primary: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-tertiary: #94A3B8;
+  --text-muted: #64748B;
+
+  --primary-light: rgba(37, 99, 235, 0.2);
+  --emerald-light: rgba(16, 185, 129, 0.16);
+  --amber-light: rgba(245, 158, 11, 0.16);
+  --coral-light: rgba(239, 68, 68, 0.16);
+
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 4px 16px -2px rgba(0, 0, 0, 0.45);
+  --shadow-hover: 0 10px 25px -4px rgba(0, 0, 0, 0.55);
+  --shadow-floating: 0 20px 40px -10px rgba(0, 0, 0, 0.65);
+}
+
+[data-theme="dark"] body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .auth-gate-container {
+  background: radial-gradient(circle at top right, #0F172A 0%, #0B1120 55%, #06131F 100%);
+}
+
+[data-theme="dark"] .app-header {
+  background: rgba(17, 24, 39, 0.92);
+  border-bottom-color: var(--border-medium);
+}
+
+[data-theme="dark"] .nav-tabs-wrapper {
+  background: #0F172A;
+  border: 1px solid var(--border-medium);
+}
+
+[data-theme="dark"] .nav-tab-btn {
+  color: var(--text-tertiary);
+}
+
+[data-theme="dark"] .nav-tab-btn.active {
+  background: #1E293B;
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .auth-gate-card,
+[data-theme="dark"] .kpi-card,
+[data-theme="dark"] .dash-map-card,
+[data-theme="dark"] .dash-donut-card,
+[data-theme="dark"] .dash-bars-card,
+[data-theme="dark"] .dash-alerts-card,
+[data-theme="dark"] .dash-sources-card,
+[data-theme="dark"] .dash-evolution-card,
+[data-theme="dark"] .alert-item,
+[data-theme="dark"] .source-item,
+[data-theme="dark"] .report-form-card,
+[data-theme="dark"] .reports-table-card,
+[data-theme="dark"] .report-evidence-card,
+[data-theme="dark"] .ingesta-card-shell,
+[data-theme="dark"] .fiscal-kpi-card,
+[data-theme="dark"] .drawer-content-box,
+[data-theme="dark"] .explorer-sidebar,
+[data-theme="dark"] .explorer-card,
+[data-theme="dark"] .map-floating-preview,
+[data-theme="dark"] .map-view-switcher,
+[data-theme="dark"] .map-tools-switcher,
+[data-theme="dark"] .dash-map-layers-floating,
+[data-theme="dark"] .dash-map-legend-bar,
+[data-theme="dark"] .notif-dropdown,
+[data-theme="dark"] .ahp-box,
+[data-theme="dark"] .routes-control-box,
+[data-theme="dark"] .dataset-card,
+[data-theme="dark"] .explorer-route-panel {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-medium) !important;
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .custom-select,
+[data-theme="dark"] .header-search,
+[data-theme="dark"] .otp-digit-input,
+[data-theme="dark"] .report-photo-upload-box,
+[data-theme="dark"] .ingesta-checks-row,
+[data-theme="dark"] .btn-secondary-action,
+[data-theme="dark"] .btn-auth-top,
+[data-theme="dark"] .btn-notif-bell,
+[data-theme="dark"] .modal-close-btn {
+  background-color: #1E293B !important;
+  border-color: #334155 !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .header-search input {
+  color: #F1F5F9;
+}
+
+[data-theme="dark"] .auth-mode-tabs {
+  background: #0F172A;
+}
+
+[data-theme="dark"] .auth-mode-tab.active {
+  background: #1E293B;
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .ahp-ranking-table th {
+  background-color: #0F172A;
+  color: #CBD5E1;
+  border-bottom-color: #334155;
+}
+
+[data-theme="dark"] .ahp-ranking-table td {
+  border-bottom-color: rgba(51, 65, 85, 0.6);
+  color: #E2E8F0;
+}
+
+[data-theme="dark"] .report-card-code,
+[data-theme="dark"] .brand-eco {
+  color: #F8FAFC !important;
+}
+
+[data-theme="dark"] .report-card-footer,
+[data-theme="dark"] .ingesta-card-header,
+[data-theme="dark"] .ingesta-footer-block {
+  border-color: #1E293B;
+}
+
+[data-theme="dark"] .report-card-coord-pill,
+[data-theme="dark"] .policy-chip {
+  background: #1E293B;
+  color: #CBD5E1;
+  border-color: #334155;
+}
+
+[data-theme="dark"] .reports-count-badge,
+[data-theme="dark"] .ingesta-counter-pill {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #6EE7B7;
+}

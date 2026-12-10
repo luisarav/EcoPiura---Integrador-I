@@ -14,8 +14,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Estilos del Sistema de Diseño ECOPIURA -->
-  <script type="module" crossorigin src="/assets/index-Da44Z8TG.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-H8kh6dnp.css">
+  <script type="module" crossorigin src="/assets/index-BEHaudbk.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-D3RcZdT3.css">
 </head>
 <body>
 
@@ -23,6 +23,9 @@
        PORTAL DE ACCESO MINIMALISTA (LOGIN / REGISTRO CIUDADANO / OTP 2FA)
        ======================================================================== -->
   <div id="app-auth-gate" class="auth-gate-container">
+    <button type="button" id="btn-theme-toggle-gate" class="btn-theme-toggle btn-theme-toggle-gate" title="Cambiar a modo oscuro" aria-label="Cambiar tema">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
     <div class="auth-gate-card auth-gate-minimal">
       <div class="auth-gate-brand">
         <img src="/assets/logo-CPiAt8Ya.png" alt="Logo ECOPIURA" class="auth-gate-logo">
@@ -190,6 +193,10 @@
       <button class="btn-reportar-top" id="btn-abrir-modal-reporte" title="Registrar nuevo punto de basura o quema">
         <span data-icon="plus"></span>
         <span>Reportar</span>
+      </button>
+
+      <button type="button" id="btn-theme-toggle" class="btn-theme-toggle" title="Cambiar a modo oscuro" aria-label="Cambiar tema">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
 
       <!-- Campana de Notificaciones Dinámica por Rol -->
