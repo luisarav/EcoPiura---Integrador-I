@@ -5597,3 +5597,137 @@ body {
   border-color: rgba(16, 185, 129, 0.35);
   color: #6EE7B7;
 }
+
+/* Modo Oscuro: OTP 2FA, Notificaciones, Popups Leaflet y Panel de Rutas */
+[data-theme="dark"] .otp-timer-pill {
+  background: var(--bg-subtle) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-medium);
+}
+
+[data-theme="dark"] .otp-icon-circle {
+  background: var(--bg-subtle) !important;
+  color: #60A5FA !important;
+  border: 1px solid var(--border-medium);
+}
+
+[data-theme="dark"] .notif-dropdown-header {
+  background: #18191C !important;
+  border-bottom-color: var(--border-medium) !important;
+}
+
+[data-theme="dark"] .notif-dropdown-header strong {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .notif-item {
+  background: var(--bg-card) !important;
+  border-bottom-color: var(--border-medium) !important;
+}
+
+[data-theme="dark"] .notif-item:hover {
+  background: var(--bg-hover) !important;
+}
+
+[data-theme="dark"] .notif-item.unread {
+  background: #25272C !important;
+}
+
+[data-theme="dark"] .notif-item.unread:hover {
+  background: #2E3138 !important;
+}
+
+[data-theme="dark"] .notif-item-title {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .notif-item-msg {
+  color: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .notif-item-tag {
+  background: var(--bg-subtle) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-medium);
+}
+
+[data-theme="dark"] .notif-item-tag.tag-delivered {
+  background: rgba(16, 185, 129, 0.18) !important;
+  color: #6EE7B7 !important;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+[data-theme="dark"] .notif-item-tag.tag-seen {
+  background: rgba(59, 130, 246, 0.18) !important;
+  color: #93C5FD !important;
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+[data-theme="dark"] .notif-item-tag.tag-admin {
+  background: rgba(239, 68, 68, 0.18) !important;
+  color: #FCA5A5 !important;
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+[data-theme="dark"] .custom-leaflet-popup .leaflet-popup-content-wrapper,
+[data-theme="dark"] .custom-leaflet-popup .leaflet-popup-tip {
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-medium) !important;
+}
+
+[data-theme="dark"] .erp-header {
+  background: #18191C !important;
+  border-bottom-color: var(--border-medium) !important;
+}
+
+[data-theme="dark"] .erp-title {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .erp-subtitle,
+[data-theme="dark"] .erp-label {
+  color: var(--text-tertiary) !important;
+}
+
+[data-theme="dark"] .erp-close-btn {
+  background: var(--bg-subtle) !important;
+  color: var(--text-secondary) !important;
+  border-color: var(--border-medium) !important;
+}
+
+[data-theme="dark"] .erp-origin-chip {
+  background: var(--bg-subtle) !important;
+  color: var(--text-secondary) !important;
+  border-color: var(--border-medium) !important;
+}
+
+[data-theme="dark"] .erp-origin-chip.active {
+  background: rgba(16, 185, 129, 0.18) !important;
+  color: #6EE7B7 !important;
+  border-color: #10B981 !important;
+}
+
+[data-theme="dark"] .erp-results-card {
+  background: #18191C !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+
+[data-theme="dark"] .erp-metric-item {
+  background: var(--bg-subtle) !important;
+  border-color: var(--border-medium) !important;
+}
+
+[data-theme="dark"] #erp-distancia-val {
+  color: #34D399 !important;
+}
+
+[data-theme="dark"] .erp-metric-lbl {
+  color: var(--text-tertiary) !important;
+}
+
+[data-theme="dark"] .btn-erp-clear {
+  background: var(--bg-subtle) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-medium) !important;
+}

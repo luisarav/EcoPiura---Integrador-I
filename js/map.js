@@ -167,15 +167,15 @@ export function renderizarMarcadoresAreas(areas, onSeleccionarArea) {
           <span style="width: 7px; height: 7px; border-radius: 50%; background: ${dotColor}; display: inline-block;"></span>
           <span>Criticidad ${nivelLabel}</span>
         </div>
-        <h4 style="font-size: 1.05rem; font-weight: 800; color: #0F172A; line-height: 1.3; margin: 4px 0 2px 0;">${esc(area.nombre)}</h4>
-        <div style="font-size: 0.80rem; color: #64748B; margin-bottom: 4px;">
+        <h4 style="font-size: 1.05rem; font-weight: 800; color: var(--text-primary); line-height: 1.3; margin: 4px 0 2px 0;">${esc(area.nombre)}</h4>
+        <div style="font-size: 0.80rem; color: var(--text-tertiary); margin-bottom: 4px;">
           <span>${esc(area.distrito)}, ${esc(area.provincia)}</span> &middot; 
-          <span style="font-weight: 600; color: #475569;">${esc(area.categoria)}</span>
+          <span style="font-weight: 600; color: var(--text-secondary);">${esc(area.categoria)}</span>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 8px 6px; text-align: center; gap: 4px; margin: 4px 0 8px 0;">
-          <div><strong style="font-size: 0.92rem; font-weight: 800; color: #0F172A; display: block;">${area.extensionHa} ha</strong><small style="font-size: 0.65rem; color: #64748B; font-weight: 700; text-transform: uppercase;">Extensión</small></div>
-          <div><strong style="font-size: 0.92rem; font-weight: 800; color: #0F172A; display: block;">${area.toneladasDiarias} t/d</strong><small style="font-size: 0.65rem; color: #64748B; font-weight: 700; text-transform: uppercase;">Residuos</small></div>
-          <div><strong style="font-size: 0.92rem; font-weight: 800; color: #0F172A; display: block;">${area.distanciaEcosistemaKm} km</strong><small style="font-size: 0.65rem; color: #64748B; font-weight: 700; text-transform: uppercase;">Ecosistema</small></div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); background: var(--bg-subtle); border: 1px solid var(--border-medium); border-radius: 8px; padding: 8px 6px; text-align: center; gap: 4px; margin: 4px 0 8px 0;">
+          <div><strong style="font-size: 0.92rem; font-weight: 800; color: var(--text-primary); display: block;">${area.extensionHa} ha</strong><small style="font-size: 0.65rem; color: var(--text-tertiary); font-weight: 700; text-transform: uppercase;">Extensión</small></div>
+          <div><strong style="font-size: 0.92rem; font-weight: 800; color: var(--text-primary); display: block;">${area.toneladasDiarias} t/d</strong><small style="font-size: 0.65rem; color: var(--text-tertiary); font-weight: 700; text-transform: uppercase;">Residuos</small></div>
+          <div><strong style="font-size: 0.92rem; font-weight: 800; color: var(--text-primary); display: block;">${area.distanciaEcosistemaKm} km</strong><small style="font-size: 0.65rem; color: var(--text-tertiary); font-weight: 700; text-transform: uppercase;">Ecosistema</small></div>
         </div>
         <div style="display: flex; gap: 8px; margin-top: 4px;">
           <button type="button" class="popup-btn-action" data-popup-id="${area.id}" onclick="event.stopPropagation(); window.abrirFichaAreaGlobal(${area.id})" style="flex: 1.2; background: #2563EB; color: #FFFFFF; border: none; border-radius: 8px; font-size: 0.82rem; font-weight: 800; cursor: pointer; padding: 9px 12px; display: flex; align-items: center; justify-content: center; gap: 5px; box-shadow: 0 2px 4px rgba(37, 99, 235, 0.25);">
