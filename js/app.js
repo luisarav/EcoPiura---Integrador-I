@@ -1126,139 +1126,139 @@ function abrirModalDetalle(area) {
             </button>
           </div>
 
-          <button type="button" id="btn-cerrar-modal-top" style="background: #F1F5F9; border: 1px solid #CBD5E1; color: #475569; width: 34px; height: 34px; border-radius: 50%; font-size: 1.25rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; transition: all 0.2s;" title="Cerrar Ficha">&times;</button>
+          <button type="button" id="btn-cerrar-modal-top" class="modal-close-btn" style="background: var(--bg-subtle); border: 1px solid var(--border-medium); color: var(--text-secondary); width: 34px; height: 34px; border-radius: 50%; font-size: 1.25rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; transition: all 0.2s;" title="Cerrar Ficha">&times;</button>
         </div>
 
-        <h2 style="font-size: 1.55rem; font-weight: 900; color: #0F172A; margin: 8px 0 6px 0; line-height: 1.25;">${esc(area.nombre)}</h2>
+        <h2 style="font-size: 1.55rem; font-weight: 900; color: var(--text-primary); margin: 8px 0 6px 0; line-height: 1.25;">${esc(area.nombre)}</h2>
         
         <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.86rem; margin-top: 4px;">
-          <span style="background: #F1F5F9; color: #334155; padding: 4px 10px; border-radius: 6px; font-weight: 700;">Código OEFA: ${esc(area.codigoOefa)}</span>
-          <span style="background: #F1F5F9; color: #334155; padding: 4px 10px; border-radius: 6px; font-weight: 600;">Distrito: <strong>${esc(area.distrito)}</strong> (${esc(area.provincia)})</span>
-          <span style="background: #F1F5F9; color: #475569; padding: 4px 10px; border-radius: 6px;">UBIGEO: <strong>${area.ubigeo}</strong></span>
+          <span style="background: var(--bg-subtle); color: var(--text-secondary); padding: 4px 10px; border-radius: 6px; font-weight: 700;">Código OEFA: ${esc(area.codigoOefa)}</span>
+          <span style="background: var(--bg-subtle); color: var(--text-secondary); padding: 4px 10px; border-radius: 6px; font-weight: 600;">Distrito: <strong>${esc(area.distrito)}</strong> (${esc(area.provincia)})</span>
+          <span style="background: var(--bg-subtle); color: var(--text-tertiary); padding: 4px 10px; border-radius: 6px;">UBIGEO: <strong>${area.ubigeo}</strong></span>
         </div>
       </div>
 
       <!-- Cuadro Explicativo Desplegable: Sin puntos, 100% entendible -->
-      <div id="caja-explicacion-criticidad" class="box-explicacion-criticidad" style="display: none; background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 12px; padding: 16px 18px; margin: 2px 0;">
+      <div id="caja-explicacion-criticidad" class="box-explicacion-criticidad" style="display: none; background: var(--bg-subtle); border: 1.5px solid var(--border-medium); border-radius: 12px; padding: 16px 18px; margin: 2px 0;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-          <h4 style="font-size: 0.95rem; font-weight: 800; color: #0F172A; margin: 0; display: flex; align-items: center; gap: 8px;">
+          <h4 style="font-size: 0.95rem; font-weight: 800; color: var(--text-primary); margin: 0; display: flex; align-items: center; gap: 8px;">
             ${ICONS.info} ¿Cómo se clasifica el Nivel de Criticidad?
           </h4>
-          <button type="button" id="btn-cerrar-info-criticidad" style="background: none; border: none; font-size: 1.3rem; color: #64748B; cursor: pointer; padding: 2px 6px; line-height: 1;" title="Cerrar explicación">&times;</button>
+          <button type="button" id="btn-cerrar-info-criticidad" style="background: none; border: none; font-size: 1.3rem; color: var(--text-tertiary); cursor: pointer; padding: 2px 6px; line-height: 1;" title="Cerrar explicación">&times;</button>
         </div>
-        <p style="font-size: 0.88rem; color: #334155; margin: 0 0 10px 0; line-height: 1.5;">
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0 0 10px 0; line-height: 1.5;">
           El nivel de criticidad (<strong>Alto</strong>, <strong>Medio</strong> o <strong>Bajo</strong>) determina la urgencia de intervención técnica evaluando 5 factores ambientales prioritarios según la normativa de OEFA y MINAM:
         </p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; font-size: 0.84rem;">
-          <div class="factor-guide-item" style="background: #FFFFFF; border: 1px solid #E2E8F0; padding: 8px 10px; border-radius: 8px;">
-            <strong style="color: #DC2626; display: flex; align-items: center; gap: 5px; margin-bottom: 3px;">${ICONS.flame} Humo y Quemas</strong>
-            <span style="color: #475569; line-height: 1.4;">La quema de basura a cielo abierto emite gases tóxicos y eleva el riesgo a nivel crítico.</span>
+          <div class="factor-guide-item" style="background: var(--bg-card); border: 1px solid var(--border-medium); padding: 8px 10px; border-radius: 8px;">
+            <strong style="color: #EF4444; display: flex; align-items: center; gap: 5px; margin-bottom: 3px;">${ICONS.flame} Humo y Quemas</strong>
+            <span style="color: var(--text-secondary); line-height: 1.4;">La quema de basura a cielo abierto emite gases tóxicos y eleva el riesgo a nivel crítico.</span>
           </div>
-          <div class="factor-guide-item" style="background: #FFFFFF; border: 1px solid #E2E8F0; padding: 8px 10px; border-radius: 8px;">
-            <strong style="color: #2563EB; display: flex; align-items: center; gap: 5px; margin-bottom: 3px;">${ICONS.droplet} Proximidad a Ríos</strong>
-            <span style="color: #475569; line-height: 1.4;">Estar a menos de 1 km de ríos o canales de regadío amenaza fuentes de agua y cultivos.</span>
+          <div class="factor-guide-item" style="background: var(--bg-card); border: 1px solid var(--border-medium); padding: 8px 10px; border-radius: 8px;">
+            <strong style="color: #3B82F6; display: flex; align-items: center; gap: 5px; margin-bottom: 3px;">${ICONS.droplet} Proximidad a Ríos</strong>
+            <span style="color: var(--text-secondary); line-height: 1.4;">Estar a menos de 1 km de ríos o canales de regadío amenaza fuentes de agua y cultivos.</span>
           </div>
-          <div class="factor-guide-item" style="background: #FFFFFF; border: 1px solid #E2E8F0; padding: 8px 10px; border-radius: 8px;">
-            <strong style="color: #D97706; display: flex; align-items: center; gap: 5px; margin-bottom: 3px;">${ICONS.truck} Volumen de Basura</strong>
-            <span style="color: #475569; line-height: 1.4;">A mayor tonelaje diario recibido, mayor acumulación y producción de lixiviados.</span>
+          <div class="factor-guide-item" style="background: var(--bg-card); border: 1px solid var(--border-medium); padding: 8px 10px; border-radius: 8px;">
+            <strong style="color: #F59E0B; display: flex; align-items: center; gap: 5px; margin-bottom: 3px;">${ICONS.truck} Volumen de Basura</strong>
+            <span style="color: var(--text-secondary); line-height: 1.4;">A mayor tonelaje diario recibido, mayor acumulación y producción de lixiviados.</span>
           </div>
-          <div class="factor-guide-item" style="background: #FFFFFF; border: 1px solid #E2E8F0; padding: 8px 10px; border-radius: 8px;">
-            <strong style="color: #059669; display: flex; align-items: center; gap: 5px; margin-bottom: 3px;">${ICONS.compass} Extensión Territorial</strong>
-            <span style="color: #475569; line-height: 1.4;">Grandes áreas en hectáreas provocan mayor degradación de suelo y dispersión eólica.</span>
+          <div class="factor-guide-item" style="background: var(--bg-card); border: 1px solid var(--border-medium); padding: 8px 10px; border-radius: 8px;">
+            <strong style="color: #10B981; display: flex; align-items: center; gap: 5px; margin-bottom: 3px;">${ICONS.compass} Extensión Territorial</strong>
+            <span style="color: var(--text-secondary); line-height: 1.4;">Grandes áreas en hectáreas provocan mayor degradación de suelo y dispersión eólica.</span>
           </div>
-          <div class="factor-guide-item" style="grid-column: 1 / -1; background: #FFFFFF; border: 1px solid #E2E8F0; padding: 8px 10px; border-radius: 8px;">
-            <strong style="color: #7C3AED; display: flex; align-items: center; gap: 5px; margin-bottom: 3px;">${ICONS.users} Poblaciones en Riesgo</strong>
-            <span style="color: #475569; line-height: 1.4;">Cercanía a centros poblados y asentamientos humanos dentro de la franja sanitaria de amortiguamiento (1 km).</span>
+          <div class="factor-guide-item" style="grid-column: 1 / -1; background: var(--bg-card); border: 1px solid var(--border-medium); padding: 8px 10px; border-radius: 8px;">
+            <strong style="color: #A78BFA; display: flex; align-items: center; gap: 5px; margin-bottom: 3px;">${ICONS.users} Poblaciones en Riesgo</strong>
+            <span style="color: var(--text-secondary); line-height: 1.4;">Cercanía a centros poblados y asentamientos humanos dentro de la franja sanitaria de amortiguamiento (1 km).</span>
           </div>
         </div>
-        <div style="margin-top: 10px; background: #FFFFFF; border-radius: 8px; padding: 8px 12px; font-size: 0.84rem; border: 1px solid #CBD5E1; display: flex; gap: 14px; flex-wrap: wrap;">
-          <span style="color: #DC2626; font-weight: 800;">● Alto: Quema activa de basura o pegado a fuentes de agua</span>
-          <span style="color: #D97706; font-weight: 800;">● Medio: Sin fuego activo pero con impacto territorial moderado</span>
-          <span style="color: #16A34A; font-weight: 800;">● Bajo: Menor tamaño y alejado de aguas y viviendas</span>
+        <div style="margin-top: 10px; background: var(--bg-card); border-radius: 8px; padding: 8px 12px; font-size: 0.84rem; border: 1px solid var(--border-medium); display: flex; gap: 14px; flex-wrap: wrap;">
+          <span style="color: #EF4444; font-weight: 800;">● Alto: Quema activa de basura o pegado a fuentes de agua</span>
+          <span style="color: #F59E0B; font-weight: 800;">● Medio: Sin fuego activo pero con impacto territorial moderado</span>
+          <span style="color: #10B981; font-weight: 800;">● Bajo: Menor tamaño y alejado de aguas y viviendas</span>
         </div>
       </div>
 
       <!-- Variables Técnicas de Terreno (8 KPI Cards Espaciosas) -->
       <div style="background-color: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 16px 18px;">
-        <h4 style="font-size: 0.95rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; margin: 0 0 12px 0; color: #1E293B; display: flex; align-items: center; gap: 8px;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        <h4 style="font-size: 0.95rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; margin: 0 0 12px 0; color: var(--text-primary); display: flex; align-items: center; gap: 8px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
           <span>Ficha Técnica y Operativa de Terreno</span>
         </h4>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px;">
-          <div style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 10px; padding: 10px 14px;">
-            <span style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #64748B; display: block; margin-bottom: 2px;">Extensión</span>
-            <strong style="font-size: 1.15rem; font-weight: 900; color: #0F172A;">${area.extensionHa} ha</strong>
-            <small style="font-size: 0.72rem; color: #94A3B8; display: block; margin-top: 1px;">Área degradada</small>
+          <div style="background: var(--bg-card); border: 1.5px solid var(--border-medium); border-radius: 10px; padding: 10px 14px;">
+            <span style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-tertiary); display: block; margin-bottom: 2px;">Extensión</span>
+            <strong style="font-size: 1.15rem; font-weight: 900; color: var(--text-primary);">${area.extensionHa} ha</strong>
+            <small style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-top: 1px;">Área degradada</small>
           </div>
-          <div style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 10px; padding: 10px 14px;">
-            <span style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #64748B; display: block; margin-bottom: 2px;">Disposición Diaria</span>
-            <strong style="font-size: 1.15rem; font-weight: 900; color: #0F172A;">${area.toneladasDiarias} t/d</strong>
-            <small style="font-size: 0.72rem; color: #94A3B8; display: block; margin-top: 1px;">Carga de basura</small>
+          <div style="background: var(--bg-card); border: 1.5px solid var(--border-medium); border-radius: 10px; padding: 10px 14px;">
+            <span style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-tertiary); display: block; margin-bottom: 2px;">Disposición Diaria</span>
+            <strong style="font-size: 1.15rem; font-weight: 900; color: var(--text-primary);">${area.toneladasDiarias} t/d</strong>
+            <small style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-top: 1px;">Carga de basura</small>
           </div>
-          <div style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 10px; padding: 10px 14px;">
-            <span style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #64748B; display: block; margin-bottom: 2px;">Distancia a Ríos</span>
-            <strong style="font-size: 1.15rem; font-weight: 900; color: #0F172A;">${area.distanciaEcosistemaKm} km</strong>
-            <small style="font-size: 0.72rem; color: #94A3B8; display: block; margin-top: 1px;">Cuerpo de agua</small>
+          <div style="background: var(--bg-card); border: 1.5px solid var(--border-medium); border-radius: 10px; padding: 10px 14px;">
+            <span style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-tertiary); display: block; margin-bottom: 2px;">Distancia a Ríos</span>
+            <strong style="font-size: 1.15rem; font-weight: 900; color: var(--text-primary);">${area.distanciaEcosistemaKm} km</strong>
+            <small style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-top: 1px;">Cuerpo de agua</small>
           </div>
-          <div style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 10px; padding: 10px 14px;">
-            <span style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #64748B; display: block; margin-bottom: 2px;">Quema Clandestina</span>
+          <div style="background: var(--bg-card); border: 1.5px solid var(--border-medium); border-radius: 10px; padding: 10px 14px;">
+            <span style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-tertiary); display: block; margin-bottom: 2px;">Quema Clandestina</span>
             <strong style="font-size: 1.05rem; font-weight: 900; display: block;">
-              ${area.presenciaQuema ? '<span style="color: #DC2626;">Sí (Alerta Activa)</span>' : '<span style="color: #16A34A;">No Reportada</span>'}
+              ${area.presenciaQuema ? '<span style="color: #EF4444;">Sí (Alerta Activa)</span>' : '<span style="color: #10B981;">No Reportada</span>'}
             </strong>
-            <small style="font-size: 0.72rem; color: #94A3B8; display: block; margin-top: 1px;">Focos de incendio</small>
+            <small style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-top: 1px;">Focos de incendio</small>
           </div>
-          <div style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 10px; padding: 10px 14px;">
-            <span style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #64748B; display: block; margin-bottom: 2px;">Crianza de Porcinos</span>
+          <div style="background: var(--bg-card); border: 1.5px solid var(--border-medium); border-radius: 10px; padding: 10px 14px;">
+            <span style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-tertiary); display: block; margin-bottom: 2px;">Crianza de Porcinos</span>
             <strong style="font-size: 1.05rem; font-weight: 900; display: block;">
-              ${area.crianzaAnimales ? '<span style="color: #D97706;">Sí (Presente)</span>' : '<span style="color: #475569;">No Reportada</span>'}
+              ${area.crianzaAnimales ? '<span style="color: #F59E0B;">Sí (Presente)</span>' : '<span style="color: var(--text-secondary);">No Reportada</span>'}
             </strong>
-            <small style="font-size: 0.72rem; color: #94A3B8; display: block; margin-top: 1px;">Riesgo zoonótico</small>
+            <small style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-top: 1px;">Riesgo zoonótico</small>
           </div>
-          <div style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 10px; padding: 10px 14px;">
-            <span style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #64748B; display: block; margin-bottom: 2px;">Categoría OEFA</span>
-            <strong style="font-size: 1.05rem; font-weight: 900; color: #0F172A;">${esc(area.categoria)}</strong>
-            <small style="font-size: 0.72rem; color: #94A3B8; display: block; margin-top: 1px;">Destino técnico</small>
+          <div style="background: var(--bg-card); border: 1.5px solid var(--border-medium); border-radius: 10px; padding: 10px 14px;">
+            <span style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-tertiary); display: block; margin-bottom: 2px;">Categoría OEFA</span>
+            <strong style="font-size: 1.05rem; font-weight: 900; color: var(--text-primary);">${esc(area.categoria)}</strong>
+            <small style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-top: 1px;">Destino técnico</small>
           </div>
-          <div style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 10px; padding: 10px 14px;">
-            <span style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #64748B; display: block; margin-bottom: 2px;">Coordenadas WGS84</span>
-            <strong style="font-size: 0.95rem; font-weight: 800; color: #0F172A; white-space: nowrap;">${area.coordenadas?.lat?.toFixed(4)}, ${area.coordenadas?.lng?.toFixed(4)}</strong>
-            <small style="font-size: 0.72rem; color: #94A3B8; display: block; margin-top: 1px;">Geolocalización</small>
+          <div style="background: var(--bg-card); border: 1.5px solid var(--border-medium); border-radius: 10px; padding: 10px 14px;">
+            <span style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-tertiary); display: block; margin-bottom: 2px;">Coordenadas WGS84</span>
+            <strong style="font-size: 0.95rem; font-weight: 800; color: var(--text-primary); white-space: nowrap;">${area.coordenadas?.lat?.toFixed(4)}, ${area.coordenadas?.lng?.toFixed(4)}</strong>
+            <small style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-top: 1px;">Geolocalización</small>
           </div>
-          <div style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 10px; padding: 10px 14px;">
-            <span style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #64748B; display: block; margin-bottom: 2px;">Año de Registro</span>
-            <strong style="font-size: 1.15rem; font-weight: 900; color: #0F172A;">${area.anioRegistro || 2024}</strong>
-            <small style="font-size: 0.72rem; color: #94A3B8; display: block; margin-top: 1px;">Inventario oficial</small>
+          <div style="background: var(--bg-card); border: 1.5px solid var(--border-medium); border-radius: 10px; padding: 10px 14px;">
+            <span style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-tertiary); display: block; margin-bottom: 2px;">Año de Registro</span>
+            <strong style="font-size: 1.15rem; font-weight: 900; color: var(--text-primary);">${area.anioRegistro || 2024}</strong>
+            <small style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-top: 1px;">Inventario oficial</small>
           </div>
         </div>
       </div>
 
       <!-- Población Cercana y Propuesta de Reubicación (Criterios MINAM) -->
-      <div style="background-color: #F0FDF4; border: 1.5px solid #86EFAC; border-radius: var(--radius-lg); padding: 18px 20px;">
-        <h4 style="font-size: 1.0rem; font-weight: 800; text-transform: uppercase; color: #166534; margin: 0 0 12px 0; display: flex; align-items: center; gap: 8px;">
+      <div class="ficha-relocation-box" style="background-color: var(--emerald-light); border: 1.5px solid rgba(16, 185, 129, 0.38); border-radius: var(--radius-lg); padding: 18px 20px;">
+        <h4 style="font-size: 1.0rem; font-weight: 800; text-transform: uppercase; color: #10B981; margin: 0 0 12px 0; display: flex; align-items: center; gap: 8px;">
           ${ICONS.users}
           <span>Poblaciones en Riesgo y Alternativa de Reubicación (D.L. 1278)</span>
         </h4>
-        <div style="font-size: 0.90rem; color: #334155; line-height: 1.6; display: flex; flex-direction: column; gap: 10px;">
+        <div style="font-size: 0.90rem; color: var(--text-secondary); line-height: 1.6; display: flex; flex-direction: column; gap: 10px;">
           <div>
-            <strong style="color: #0F172A;">Población Cercana Afectada:</strong> ${esc(area.poblacionCercana || 'Caseríos y asentamientos en radio < 1 km')}
-            &middot; <strong style="color: #0F172A;">Habitantes expuestos:</strong> <span style="background: #FEE2E2; color: #991B1B; font-weight: 800; font-size: 0.95rem; padding: 2px 10px; border-radius: 6px; border: 1px solid #FCA5A5;">${esc(area.habitantesRadioImpacto || '~5,000 hab')}</span>
+            <strong style="color: var(--text-primary);">Población Cercana Afectada:</strong> ${esc(area.poblacionCercana || 'Caseríos y asentamientos en radio < 1 km')}
+            &middot; <strong style="color: var(--text-primary);">Habitantes expuestos:</strong> <span style="background: var(--coral-light); color: #EF4444; font-weight: 800; font-size: 0.95rem; padding: 2px 10px; border-radius: 6px; border: 1px solid rgba(239, 68, 68, 0.38);">${esc(area.habitantesRadioImpacto || '~5,000 hab')}</span>
           </div>
           <div>
-            <strong style="color: #0F172A;">Infracción Sanitaria Legal:</strong> Conforme al D.L. 1278 y Guías MINAM, las áreas de disposición final deben situarse a una distancia mayor a 1,000 m (1 km) de centros poblados. Este botadero vulnera la franja sanitaria de amortiguamiento.
+            <strong style="color: var(--text-primary);">Infracción Sanitaria Legal:</strong> Conforme al D.L. 1278 y Guías MINAM, las áreas de disposición final deben situarse a una distancia mayor a 1,000 m (1 km) de centros poblados. Este botadero vulnera la franja sanitaria de amortiguamiento.
           </div>
           <div>
-            <strong style="color: #0F172A;">Estrategia Técnica Recomendada:</strong> ${esc(area.propuestaReubicacion || (area.categoria === 'Recuperación' ? 'Clausura técnica definitiva con cobertura arcillosa, chimeneas de biogás y cerco perimétrico forestal; derivación de residuos sólidos hacia relleno provincial.' : 'Reconversión prioritaria mediante Celda Transitoria Mecanizada con geomembrana de alta densidad (HDPE) y sistema de lixiviados.'))}
+            <strong style="color: var(--text-primary);">Estrategia Técnica Recomendada:</strong> ${esc(area.propuestaReubicacion || (area.categoria === 'Recuperación' ? 'Clausura técnica definitiva con cobertura arcillosa, chimeneas de biogás y cerco perimétrico forestal; derivación de residuos sólidos hacia relleno provincial.' : 'Reconversión prioritaria mediante Celda Transitoria Mecanizada con geomembrana de alta densidad (HDPE) y sistema de lixiviados.'))}
           </div>
           
           <!-- Caja Destacada de Zona de Reubicación -->
-          <div style="background: #FFFFFF; border: 1.5px solid #10B981; border-radius: 10px; padding: 12px 16px; margin-top: 4px; display: flex; align-items: center; gap: 12px; box-shadow: 0 2px 6px rgba(16, 185, 129, 0.12);">
-            <div style="background: #DCFCE7; color: #166534; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <div style="background: var(--bg-card); border: 1.5px solid #10B981; border-radius: 10px; padding: 12px 16px; margin-top: 4px; display: flex; align-items: center; gap: 12px; box-shadow: 0 2px 6px rgba(16, 185, 129, 0.12);">
+            <div style="background: var(--emerald-light); color: #10B981; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               ${ICONS.shield}
             </div>
             <div>
-              <span style="font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #059669; display: block;">Zona Apta Sugerida para Reubicación (MINAM)</span>
-              <strong style="font-size: 1.05rem; font-weight: 900; color: #065F46;">${esc(area.zonaAptaReubicacion || 'Pampa El Cenizo - Km 24 Vía Piura-Paita')}</strong>
-              <span style="font-size: 0.80rem; color: #64748B; display: block; margin-top: 2px;">Cumple aislamiento sanitario &gt; 1 km a núcleos urbanos y suelo de baja permeabilidad según D.L. 1278.</span>
+              <span style="font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #10B981; display: block;">Zona Apta Sugerida para Reubicación (MINAM)</span>
+              <strong style="font-size: 1.05rem; font-weight: 900; color: var(--text-primary);">${esc(area.zonaAptaReubicacion || 'Pampa El Cenizo - Km 24 Vía Piura-Paita')}</strong>
+              <span style="font-size: 0.80rem; color: var(--text-tertiary); display: block; margin-top: 2px;">Cumple aislamiento sanitario &gt; 1 km a núcleos urbanos y suelo de baja permeabilidad según D.L. 1278.</span>
             </div>
           </div>
         </div>
@@ -2190,7 +2190,7 @@ function renderizarTablaIncidencias() {
 
   if (listaVisible.length === 0) {
     container.innerHTML = `
-      <div style="grid-column: 1 / -1; text-align: center; padding: 34px 16px; color: var(--text-tertiary); font-size: 0.86rem; background: #F8FAFC; border-radius: 12px; border: 1px dashed #CBD5E1;">
+      <div style="grid-column: 1 / -1; text-align: center; padding: 34px 16px; color: var(--text-tertiary); font-size: 0.86rem; background: var(--bg-subtle); border-radius: 12px; border: 1px dashed var(--border-medium);">
         ${esCiudadano()
           ? "Aún no has registrado reportes ciudadanos. Utiliza el formulario de la izquierda para enviar un hallazgo en campo con su fotografía."
           : "No hay reportes ciudadanos registrados en este momento."}
@@ -3073,31 +3073,31 @@ function renderizarContenidoModalAuth() {
     // Vista de usuario autenticado
     const u = state.user;
     body.innerHTML = `
-      <div style="background: #F8FAFC; border: 1.5px solid var(--border-light); border-radius: 12px; padding: 18px; margin-bottom: 16px;">
+      <div style="background: var(--bg-subtle); border: 1.5px solid var(--border-medium); border-radius: 12px; padding: 18px; margin-bottom: 16px;">
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
           <div>
             <span class="auth-role-tag auth-role-${esc(u.rol)}" style="font-size: 0.76rem;">ROL: ${esc(u.rol)}</span>
           </div>
-          <span style="font-size: 0.72rem; color: #16A34A; font-weight: 700; display: flex; align-items: center; gap: 4px;">
-            <span style="width: 8px; height: 8px; border-radius: 50%; background: #16A34A; display: inline-block;"></span> Sesión Activa
+          <span style="font-size: 0.72rem; color: #10B981; font-weight: 700; display: flex; align-items: center; gap: 4px;">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: #10B981; display: inline-block;"></span> Sesión Activa
           </span>
         </div>
-        <h4 style="font-size: 1.15rem; font-weight: 800; color: #0F172A; margin: 4px 0 2px 0;">${esc(u.nombre)}</h4>
-        <div style="font-size: 0.82rem; color: #475569;">${esc(u.cargo || 'Usuario')}${u.especialidad ? ` &middot; ${esc(u.especialidad)}` : ''}</div>
-        <div style="font-size: 0.78rem; color: #64748B; margin-top: 4px;">${esc(u.email)}</div>
-        ${u.zonaAsignada ? `<div style="font-size: 0.76rem; color: #1E40AF; font-weight: 600; margin-top: 4px;">Zona asignada: ${esc(u.zonaAsignada)}</div>` : ''}
+        <h4 style="font-size: 1.15rem; font-weight: 800; color: var(--text-primary); margin: 4px 0 2px 0;">${esc(u.nombre)}</h4>
+        <div style="font-size: 0.82rem; color: var(--text-secondary);">${esc(u.cargo || 'Usuario')}${u.especialidad ? ` &middot; ${esc(u.especialidad)}` : ''}</div>
+        <div style="font-size: 0.78rem; color: var(--text-tertiary); margin-top: 4px;">${esc(u.email)}</div>
+        ${u.zonaAsignada ? `<div style="font-size: 0.76rem; color: #60A5FA; font-weight: 600; margin-top: 4px;">Zona asignada: ${esc(u.zonaAsignada)}</div>` : ''}
       </div>
 
       <div style="margin-bottom: 18px;">
-        <span style="font-size: 0.78rem; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.04em; display: block; margin-bottom: 6px;">Privilegios y Permisos en el Sistema:</span>
+        <span style="font-size: 0.78rem; font-weight: 700; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.04em; display: block; margin-bottom: 6px;">Privilegios y Permisos en el Sistema:</span>
         <div class="permissions-tag-list">
           <span class="permission-tag-item">Explorar Mapa</span>
           <span class="permission-tag-item">Estadísticas</span>
           <span class="permission-tag-item">Reportar Basura</span>
-          ${esFiscalizador() ? '<span class="permission-tag-item" style="background: #DBEAFE; color: #1E40AF; font-weight: 700;">Datos Oficiales e Ingesta</span>' : ''}
-          ${esFiscalizador() ? '<span class="permission-tag-item" style="background: #DBEAFE; color: #1E40AF; font-weight: 700;">Aprobar / Rechazar Reportes</span>' : ''}
-          ${esAdmin() ? '<span class="permission-tag-item" style="background: #FEE2E2; color: #991B1B; font-weight: 700;">Gestión de Fiscalizadores</span>' : ''}
-          ${esAdmin() ? '<span class="permission-tag-item" style="background: #FEE2E2; color: #991B1B; font-weight: 700;">Eliminación de Registros</span>' : ''}
+          ${esFiscalizador() ? '<span class="permission-tag-item permission-tag-fisc">Datos Oficiales e Ingesta</span>' : ''}
+          ${esFiscalizador() ? '<span class="permission-tag-item permission-tag-fisc">Aprobar / Rechazar Reportes</span>' : ''}
+          ${esAdmin() ? '<span class="permission-tag-item permission-tag-admin">Gestión de Fiscalizadores</span>' : ''}
+          ${esAdmin() ? '<span class="permission-tag-item permission-tag-admin">Eliminación de Registros</span>' : ''}
         </div>
       </div>
 
